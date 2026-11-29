@@ -190,7 +190,11 @@ textarea:focus,input:focus{border-color:var(--accent);background:#fff}
 .pills span{font-size:13px;border:1.5px solid var(--line);border-radius:99px;padding:6px 12px;color:var(--muted);transition:.25s}
 .pills span.now{border-color:var(--ink);color:var(--ink);font-weight:600}
 .pills span.ok{background:var(--ink);border-color:var(--ink);color:#fff}
+.pills span em{font-style:normal;font-weight:700;margin-right:6px}
+.pills span.ok em{display:none}
 .pills span.ok::before{content:"✓ "}
+.stepno{margin:0 0 6px;font-size:13px;text-transform:uppercase;letter-spacing:.08em;color:var(--muted)}
+.stepno.pop{animation:pop .45s ease}
 .prompt{font-family:var(--display);font-weight:500;letter-spacing:-.03em;font-size:clamp(26px,3.6vw,38px);line-height:1.08;margin:0 0 8px}
 .prompt.pop{animation:pop .45s ease}@keyframes pop{from{opacity:0;transform:translateY(8px)}}
 .hint{color:var(--muted);margin:0 0 22px;font-size:16px}
@@ -473,8 +477,8 @@ function render(){
  }
  if(v==='talk'){
   card.classList.add('talk');
-  card.innerHTML=`<div class="pills" id="pills">${LABELS.map(([k,l])=>`<span data-p="${k}">${l}</span>`).join('')}</div>
-  <h2 class="prompt" id="prompt"></h2><p class="hint" id="hint"></p>
+  card.innerHTML=`<div class="pills" id="pills">${LABELS.map(([k,l],i)=>`<span data-p="${k}"><em>${i+1}</em>${l}</span>`).join('')}</div>
+  <p class="stepno" id="stepNo"></p><h2 class="prompt" id="prompt"></h2><p class="hint" id="hint"></p>
   <div class="co mini hidden" id="coMini"></div>
   ${SR?`<div class="micwrap" id="micwrap"><span class="ring"></span><span class="ring r2"></span><span class="ring r3"></span><button class="micbig" id="recbtn" data-act="rec" type="button" aria-label="Microfone">${MIC}<span class="stop"></span></button></div>
   <div class="status" id="status"><span class="bars" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span id="recLbl">Toque no microfone e comece a falar</span></div>
@@ -530,7 +534,8 @@ function missing(){if(!live.site)return 'site';if(!live.jornada)return 'jornada'
 function syncTalk(){
  if(st.view!=='talk')return;
  const k=missing(),[p,h]=PROMPTS[k];
- const pr=$('#prompt');if(pr&&pr.textContent!==p){pr.textContent=p;pr.classList.remove('pop');void pr.offsetWidth;pr.classList.add('pop')}
+ const idx=['site','jornada','canal','sistemas'].indexOf(k),sn=$('#stepNo');if(sn)sn.textContent=idx>=0?`Etapa ${idx+1} de 4`:'Tudo pronto';
+ const pr=$('#prompt');if(pr&&pr.textContent!==p){pr.textContent=p;pr.classList.remove('pop');void pr.offsetWidth;pr.classList.add('pop');if(sn){sn.classList.remove('pop');void sn.offsetWidth;sn.classList.add('pop')}}
  $('#hint').textContent=h;
  const done={site:!!live.site,jornada:live.jornada,canal:live.canais.length>0,sistemas:live.sistemas.length>0};
  $$('#pills span').forEach(s=>{s.classList.toggle('ok',done[s.dataset.p]);s.classList.toggle('now',s.dataset.p===k)});
