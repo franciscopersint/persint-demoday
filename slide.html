@@ -16,17 +16,18 @@ html,body{margin:0;height:100%;background:#000;overflow:hidden}
 .stage{position:absolute;left:50%;top:50%;width:1920px;height:1080px;transform-origin:center;overflow:hidden;background:#050608 url(https://persint.ai/media/hero-4.jpg) center/cover;font-family:Inter,"Helvetica Neue",Arial,sans-serif;color:#fff}
 .stage video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity 1.6s ease}
 .stage video.on{opacity:1}
-.shade{position:absolute;inset:0;background:linear-gradient(90deg,rgba(5,6,8,.82) 0%,rgba(5,6,8,.55) 52%,rgba(5,6,8,.35) 100%),linear-gradient(0deg,rgba(5,6,8,.55),rgba(5,6,8,0) 45%)}
-.brand{position:absolute;left:120px;top:96px;display:flex;align-items:baseline;gap:.16em;font-family:Manrope,"Helvetica Neue",Arial,sans-serif;font-weight:700;letter-spacing:-.045em;font-size:58px;line-height:1}
+.shade{position:absolute;inset:0;background:linear-gradient(90deg,rgba(5,6,8,.9) 0%,rgba(5,6,8,.78) 36%,rgba(5,6,8,.25) 58%,rgba(5,6,8,0) 72%)}
+.brand{position:absolute;left:120px;top:96px;display:flex;align-items:baseline;gap:.16em;font-family:Manrope,"Helvetica Neue",Arial,sans-serif;font-weight:700;letter-spacing:-.045em;font-size:52px;line-height:1}
 .brand i{font-style:normal;font-size:1.3em;letter-spacing:0}
-.copy{position:absolute;left:120px;bottom:120px;width:1060px}
-.copy h1{margin:0;font-family:"Space Grotesk","Helvetica Neue",Arial,sans-serif;font-weight:500;font-size:104px;line-height:.98;letter-spacing:-.04em}
+.copy{position:absolute;left:120px;top:250px;width:860px}
+.copy h1{margin:0;font-family:"Space Grotesk","Helvetica Neue",Arial,sans-serif;font-weight:500;font-size:82px;line-height:1;letter-spacing:-.04em}
 .copy h1 span{color:rgba(255,255,255,.55)}
-.qrbox{position:absolute;right:120px;bottom:120px;width:520px;background:#fff;color:var(--ink);padding:44px 44px 40px}
-#qr{width:432px;height:432px;display:block}
+.qrbox{position:absolute;left:120px;bottom:110px;display:flex;align-items:center;gap:40px}
+.qrcard{background:#fff;padding:22px;flex:none}
+#qr{width:280px;height:280px;display:block}
 #qr svg{width:100%;height:100%;display:block}
-.qrbox p{margin:30px 0 0;font-family:"Space Grotesk","Helvetica Neue",Arial,sans-serif;font-weight:500;font-size:36px;line-height:1.08;letter-spacing:-.03em}
-.qrbox small{display:block;margin-top:14px;font-size:22px;color:#5d636b;line-height:1.35}
+.qrtxt p{margin:0;font-family:"Space Grotesk","Helvetica Neue",Arial,sans-serif;font-weight:500;font-size:38px;line-height:1.08;letter-spacing:-.03em;max-width:440px}
+.qrtxt small{display:block;margin-top:16px;font-size:22px;color:rgba(255,255,255,.65);line-height:1.35}
 </style>
 </head>
 <body>
@@ -38,9 +39,8 @@ html,body{margin:0;height:100%;background:#000;overflow:hidden}
  <div class="brand" aria-label="Persint"><i aria-hidden="true">π</i><span aria-hidden="true">Persınt</span></div>
  <div class="copy"><h1>Construa uma experiência única <span>em escala</span> para seus clientes.</h1></div>
  <div class="qrbox">
-  <div id="qr" role="img" aria-label="QR code para a simulação da Persint"></div>
-  <p>Veja um agente de IA atendendo seus clientes em 60 segundos.</p>
-  <small>Aponte a câmera do celular.</small>
+  <div class="qrcard"><div id="qr" role="img" aria-label="QR code para a simulação da Persint"></div></div>
+  <div class="qrtxt"><p>Veja um agente de IA atendendo seus clientes em 60 segundos.</p><small>Aponte a câmera do celular.</small></div>
  </div>
 </div>
 <script>
