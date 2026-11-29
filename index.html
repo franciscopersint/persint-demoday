@@ -312,6 +312,17 @@ textarea:focus,input:focus{border-color:var(--accent);background:#fff}
 .rail .nd.agent .colog{width:36px;height:36px;object-fit:contain;filter:none!important}
 .rail .nd.agent.hit .dot{background:#fff;color:var(--ink)}.rail .nd.agent:not(.haslogo).hit .dot{background:var(--ink);color:#fff}
 .rail .nd.agent small{font-weight:600;color:var(--ink);white-space:nowrap;max-width:none}.rail .nd.agent.hit .dot::after{border-radius:50%}
+
+.mbox.book{max-width:620px;max-height:calc(100vh - 32px);overflow:auto}
+.mbox.book h3{font-family:var(--display);font-weight:500;letter-spacing:-.02em;font-size:26px}
+.mbox.book input{width:100%;border:1.5px solid var(--line);border-radius:10px;padding:11px 12px;font-size:15px;min-height:auto}
+.slots{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;margin-bottom:6px}
+.slotday{display:grid;gap:6px;text-align:center}.slotday b{font-size:12.5px;text-transform:capitalize;color:var(--ink2)}
+.slotday button{border:1.5px solid var(--line);background:#fff;border-radius:8px;padding:8px 0;font-size:14px;cursor:pointer}
+.slotday button.on{background:var(--ink);border-color:var(--ink);color:#fff}
+.bkgrid{display:grid;grid-template-columns:1fr 1fr;gap:4px 12px;margin-top:6px}
+.lgpd{font-size:12.5px!important;margin:14px 0 4px!important}
+@media (max-width:560px){.slots{grid-template-columns:repeat(3,minmax(0,1fr))}.bkgrid{grid-template-columns:1fr}}
 html,body{overflow-x:hidden}
 .hero>*,.grid>*,.side>*,.simhead>*{min-width:0}
 @media (max-width:900px){
@@ -377,10 +388,26 @@ html,body{overflow-x:hidden}
  <div class="cta" style="margin-top:16px"><button class="btn ghost" data-close>Fechar</button></div>
 </div></div>
 
-<div class="modal hidden" id="mTalk"><div class="mbox">
- <h3>Vamos conversar</h3>
- <p>Procure o time da Persint no nosso estande: mostramos como seria esse agente na sua operação.</p>
- <div class="cta"><a class="btn pri hidden" id="waLink" target="_blank" rel="noopener">Chamar no WhatsApp</a><button class="btn ghost" data-close>Fechar</button></div>
+<div class="modal hidden" id="mTalk"><div class="mbox book">
+ <div id="bookForm">
+  <h3>Vamos construir o agente da <span id="bkEmp">sua empresa</span></h3>
+  <p>Escolha um horário para conversar com o time da Persint. Confirmamos com você pelo WhatsApp ou e-mail.</p>
+  <label>Melhor horário</label><div class="slots" id="slots"></div>
+  <div class="bkgrid">
+   <div><label for="bkNome">Nome</label><input type="text" id="bkNome" autocomplete="name"></div>
+   <div><label for="bkCargo">Cargo</label><input type="text" id="bkCargo" autocomplete="organization-title" placeholder="Ex.: Diretor de atendimento"></div>
+   <div><label for="bkTel">Telefone (WhatsApp)</label><input type="tel" id="bkTel" autocomplete="tel" placeholder="(11) 99999-9999"></div>
+   <div><label for="bkEmail">E-mail</label><input type="email" id="bkEmail" autocomplete="email" placeholder="voce@empresa.com.br"></div>
+  </div>
+  <p class="lgpd">Ao enviar, você autoriza a Persint a entrar em contato sobre esta conversa. Usamos seus dados só para isso.</p>
+  <p class="err" id="bkErr"></p>
+  <div class="cta"><button class="btn ghost" data-close type="button">Agora não</button><button class="btn pri" id="bkSend" type="button">Agendar conversa →</button></div>
+ </div>
+ <div id="bookDone" class="hidden">
+  <h3>Pedido enviado</h3>
+  <p id="bkDoneTxt"></p>
+  <div class="cta"><button class="btn pri" data-close type="button">Voltar à simulação</button></div>
+ </div>
 </div></div>
 
 <div class="modal hidden" id="mCfg"><div class="mbox">
@@ -913,6 +940,7 @@ function pulse(name){
 }
 function startSim(){
  history=[];done=new Set();evN=0;tAgent=0;sysUsed=new Set();hum=0;closeIdx=0;
+ sessao=crypto.randomUUID();if(D.fonte!=='exemplo')sbInsert({...simRow(),tipo:'simulacao'});
  $('#loading').classList.add('hidden');$('#sim').classList.remove('hidden');
  $('#simTitle').innerHTML=(D.logo?`<img class="tlogo" src="${esc(D.logo)}" alt="" onload="if(this.naturalWidth<=16)this.remove()" onerror="this.remove()">`:'')+`${esc(D.empresaNome)} <span>+ agente de IA</span>`+(S.ai?'<span class="aion">IA</span>':'');
  $('#simSub').textContent=`Você é ${S.nome}, cliente da ${D.empresaNome}. Toque numa sugestão ou escreva.`+(D.tom?.resumo?` Tom de voz da marca: ${D.tom.resumo.toLowerCase()}.`:'');
@@ -998,11 +1026,47 @@ async function send(text){
   }
  }finally{typing(false);busy=false;suggest()}
 }
+
+/* ---------- dados: Supabase (só grava; leitura apenas no painel) ---------- */
+const SB_URL='https://xuihiqfvuioyrzqciqyj.supabase.co/rest/v1/leads',SB_KEY='sb_publishable_h6SdJh1cLledzuR2hzPotw_mUVvyd4_';
+let sessao='';
+function simRow(){return {sessao,site:(D.site||'').slice(0,200),empresa:(D.empresaNome||'').slice(0,200),descricao:(D.desc||'').slice(0,600),tom:(D.tom?.resumo||'').slice(0,300),jornada:(D.jornada||'').slice(0,3000),canais:D.canais||[],sistemas:D.sistemas||[],transcricao:(D.transcript||'').slice(0,6000),origem:(location.search+' '+(document.referrer||'')).trim().slice(0,300)}}
+async function sbInsert(row){
+ try{const r=await fetch(SB_URL,{method:'POST',headers:{apikey:SB_KEY,Authorization:'Bearer '+SB_KEY,'Content-Type':'application/json',Prefer:'return=minimal'},body:JSON.stringify(row),keepalive:true});return r.ok}catch(e){console.warn('falha ao salvar',e);return false}
+}
+/* agendamento: próximos 5 dias úteis, 3 horários */
+let slot='';
+function slots(){
+ const out=[],d=new Date();d.setHours(0,0,0,0);
+ while(out.length<5){d.setDate(d.getDate()+1);if(d.getDay()===0||d.getDay()===6)continue;out.push(new Date(d))}
+ const fmt=x=>x.toLocaleDateString('pt-BR',{weekday:'short',day:'2-digit',month:'2-digit'}).replace('.','');
+ return out.map(x=>`<div class="slotday"><b>${fmt(x)}</b>${['10h','14h','16h'].map(h=>`<button type="button" data-slot="${fmt(x)} · ${h}">${h}</button>`).join('')}</div>`).join('');
+}
+function openBook(){
+ slot='';$('#bkEmp').textContent=D?.empresaNome||'sua empresa';$('#slots').innerHTML=slots();$('#bkErr').textContent='';
+ $('#bookForm').classList.remove('hidden');$('#bookDone').classList.add('hidden');$('#mTalk').classList.remove('hidden');
+}
+$('#slots').addEventListener('click',e=>{const b=e.target.closest('[data-slot]');if(!b)return;slot=b.dataset.slot;$$('#slots button').forEach(x=>x.classList.toggle('on',x===b))});
+$('#bkSend').onclick=async()=>{
+ const nome=$('#bkNome').value.trim(),cargo=$('#bkCargo').value.trim(),tel=$('#bkTel').value.trim(),email=$('#bkEmail').value.trim();
+ const e=m=>{$('#bkErr').textContent=m};
+ if(!slot)return e('Escolha um horário.');
+ if(nome.length<2)return e('Preencha seu nome.');
+ if(cargo.length<2)return e('Preencha seu cargo.');
+ if(tel.replace(/\D/g,'').length<10)return e('Confira o telefone, com DDD.');
+ if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email))return e('Confira o e-mail.');
+ $('#bkSend').disabled=true;$('#bkSend').textContent='Enviando…';
+ const ok=await sbInsert({...simRow(),tipo:'reuniao',nome:nome.slice(0,160),cargo:cargo.slice(0,160),telefone:tel.slice(0,40),email:email.slice(0,200),horario:slot});
+ $('#bkSend').disabled=false;$('#bkSend').textContent='Agendar conversa →';
+ if(!ok)return e('Não conseguimos enviar agora. Tente de novo ou chame a Persint no WhatsApp.');
+ $('#bkDoneTxt').textContent=`Obrigado, ${nome.split(' ')[0]}! Recebemos seu pedido para ${slot}. O time da Persint confirma com você pelo WhatsApp ou e-mail.`;
+ $('#bookForm').classList.add('hidden');$('#bookDone').classList.remove('hidden');
+};
 /* abas mobile */
 function setM(v){$$('#mtabs button').forEach(b=>b.classList.toggle('on',b.dataset.v===v));$$('[data-mview]').forEach(el=>el.classList.toggle('mshow',el.dataset.mview===v))}
 $('#mtabs').addEventListener('click',e=>{const b=e.target.closest('button');if(b)setM(b.dataset.v)});
 /* CTA e reinício */
-$('#ctaTalk').onclick=()=>{const w=(cfg.wa||'').replace(/\D/g,'');const a=$('#waLink');a.classList.toggle('hidden',!w);if(w)a.href=`https://wa.me/${w}?text=${encodeURIComponent('Oi! Vim do Demo Day e simulei um agente para a minha empresa.')}`;$('#mTalk').classList.remove('hidden')};
+$('#ctaTalk').onclick=openBook;
 $('#openFlow').onclick=()=>$('#mFlow').classList.remove('hidden');
 $('#restart').onclick=()=>{stopRec();Object.assign(st,blank());$('#sim').classList.add('hidden');$('#intake').classList.remove('hidden');render();window.scrollTo(0,0)};
 $$('.modal').forEach(m=>m.addEventListener('click',e=>{if(e.target===m||e.target.closest('[data-close]'))m.classList.add('hidden')}));
