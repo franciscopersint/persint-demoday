@@ -1,0 +1,1016 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>Persint · Agente de IA na jornada do seu cliente</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Manrope:wght@700&family=Space+Grotesk:wght@500;600&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#0e1116;--ink2:#2a2f36;--accent:#0e1116;--accent2:#9aa0a8;--line:#e3e5e8;--bg:#fff;--alt:#f6f7f8;--soft:#EDEDED;--card:#fff;--muted:#5d636b;--ok:#1F9D6B;--warn:#5d636b;--display:"Space Grotesk","Helvetica Neue",Arial,sans-serif}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--ink);font-family:Inter,"Helvetica Neue",Arial,sans-serif;-webkit-font-smoothing:antialiased}
+button,input,textarea{font:inherit;color:inherit}
+.hidden{display:none!important}
+/* topo */
+.top{background:#fff;color:var(--ink);border-bottom:1px solid var(--line);padding:14px 20px;display:flex;align-items:center;justify-content:space-between;gap:12px}
+.brand{font-family:Manrope,"Helvetica Neue",Arial,sans-serif;font-weight:700;letter-spacing:-.045em;font-size:24px;display:inline-flex;align-items:baseline;gap:.16em;line-height:1}
+.brand i{font-style:normal;font-size:1.3em;letter-spacing:0}
+.tag{font-size:12px;color:var(--muted);border:1px solid var(--line);border-radius:99px;padding:4px 10px;white-space:nowrap}
+/* intake */
+.wrap{max-width:1180px;margin:0 auto;padding:24px 16px 48px}
+.hero{display:grid;grid-template-columns:1.05fr 1fr;gap:28px;align-items:start}
+.hero h1{font-family:var(--display);font-weight:500;font-size:clamp(34px,4.6vw,58px);line-height:.98;margin:6px 0 16px;letter-spacing:-.04em}
+.hero h1 span{color:#9aa0a8}
+h2,.q,.simhead h2{font-family:var(--display);font-weight:500;letter-spacing:-.03em}
+.lead{color:var(--muted);font-size:17px;line-height:1.5;margin:0 0 20px}
+.check{list-style:none;padding:0;margin:0;display:grid;gap:10px}
+.check li{display:flex;gap:12px;align-items:flex-start;background:var(--alt);border:1px solid var(--line);border-radius:14px;padding:12px 14px}
+.check b{display:block;font-size:15px}
+.check small{color:var(--muted);font-size:13.5px;line-height:1.4}
+.num{flex:none;width:28px;height:28px;border-radius:50%;background:var(--soft);color:var(--accent);display:grid;place-items:center;font-weight:700;font-size:14px}
+.check li.done .num{background:var(--accent);color:#fff}
+.form{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:22px;box-shadow:0 10px 30px rgba(14,17,22,.06)}
+.dots{display:flex;gap:6px;margin-bottom:14px}.dots span{height:5px;flex:1;border-radius:9px;background:var(--line)}.dots span.on{background:var(--accent)}
+.q{font-size:22px;font-weight:700;margin:0 0 6px;letter-spacing:-.01em}
+.qh{color:var(--muted);font-size:14.5px;margin:0 0 14px;line-height:1.45}
+.field{position:relative}
+textarea,input[type=text]{width:100%;border:1.5px solid var(--line);border-radius:14px;padding:13px 48px 13px 14px;font-size:16px;background:#FBFCFC;outline:none;resize:vertical;min-height:52px}
+textarea{min-height:96px}
+textarea:focus,input:focus{border-color:var(--accent);background:#fff}
+.mic{position:absolute;right:8px;top:8px;width:36px;height:36px;border-radius:10px;border:0;background:var(--soft);color:var(--accent);cursor:pointer;display:grid;place-items:center}
+.mic.rec{background:#0e1116;color:#fff;animation:pulse 1s infinite}
+@keyframes pulse{50%{opacity:.6}}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.chip{border:1.5px solid var(--line);background:#fff;border-radius:99px;padding:8px 13px;font-size:14px;cursor:pointer;transition:.15s}
+.chip:hover{border-color:var(--accent2)}
+.chip.on{background:var(--ink);border-color:var(--ink);color:#fff}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.tagx{background:var(--alt);border:1px solid var(--line);color:var(--ink2);border-radius:8px;padding:6px 8px 6px 10px;font-size:14px;display:flex;align-items:center;gap:6px}
+.tagx button{border:0;background:none;cursor:pointer;color:var(--muted);font-size:16px;line-height:1;padding:0 2px}
+.err{color:#0e1116;font-size:13.5px;min-height:18px;margin:8px 0 0}
+.nav{display:flex;justify-content:space-between;align-items:center;margin-top:16px;gap:10px}
+.btn{border:0;border-radius:14px;padding:14px 20px;font-weight:600;font-size:16px;cursor:pointer;display:inline-flex;align-items:center;gap:8px}
+.btn.pri{background:var(--ink);color:#fff}.btn.pri:hover{background:#2a2f36}.btn.pri:disabled{opacity:.45;cursor:default}
+.btn.ghost{background:transparent;color:var(--muted);padding:14px 8px}
+.example{font-size:13.5px;color:var(--accent);background:none;border:0;cursor:pointer;text-decoration:underline;padding:0}
+/* loading */
+.load{min-height:70vh;display:grid;place-items:center;text-align:center}
+.orb{width:84px;height:84px;border-radius:50%;margin:0 auto 22px;background:conic-gradient(from 0deg,#0e1116,#9aa0a8,#EDEDED,#0e1116);animation:spin 1.4s linear infinite;mask:radial-gradient(circle,transparent 52%,#000 54%);-webkit-mask:radial-gradient(circle,transparent 52%,#000 54%)}
+@keyframes spin{to{transform:rotate(360deg)}}
+.lsteps{list-style:none;padding:0;margin:0 auto;max-width:440px;text-align:left;display:grid;gap:8px}
+.lsteps li{opacity:.3;transition:.3s;display:flex;gap:10px;align-items:center;font-size:16px}
+.lsteps li.on{opacity:1}.lsteps li.ok::before{content:"✓";color:var(--ok);font-weight:700}
+.lsteps li:not(.ok)::before{content:"•";color:var(--accent2)}
+/* simulação */
+.simhead{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap;margin-bottom:16px}
+.simhead h2{margin:0;font-size:clamp(22px,2.6vw,30px);letter-spacing:-.01em}
+.simhead p{margin:4px 0 0;color:var(--muted);font-size:15px}
+.badge{font-size:12px;background:#f1f2f3;color:#2a2f36;border:1px solid #e3e5e8;border-radius:99px;padding:5px 10px;white-space:nowrap}
+.chtabs{display:flex;gap:6px;flex-wrap:wrap}
+.chtabs button{border:1.5px solid var(--line);background:#fff;border-radius:10px;padding:7px 11px;font-size:13.5px;cursor:pointer}
+.chtabs button.on{border-color:var(--accent);color:var(--accent);font-weight:600}
+.mtabs{display:none;gap:6px;margin-bottom:12px}
+.mtabs button{flex:1;border:1.5px solid var(--line);background:#fff;border-radius:10px;padding:9px;font-size:14px;cursor:pointer}
+.mtabs button.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+.grid{display:grid;grid-template-columns:400px 1fr;gap:22px;align-items:start}
+.side{display:grid;gap:18px}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px 18px}
+.panel h3{margin:0 0 10px;font-size:16px;display:flex;justify-content:space-between;align-items:center}
+.panel h3 small{font-weight:500;color:var(--muted);font-size:13px}
+.ev{list-style:none;padding:0;margin:0;display:grid;gap:8px;max-height:360px;overflow:auto}
+.ev li{display:grid;grid-template-columns:auto 1fr auto;gap:10px;align-items:start;font-size:14px;padding:9px 10px;border-radius:12px;background:var(--alt);animation:in .35s ease}
+.ev .sys{font-size:12px;font-weight:700;color:#fff;background:var(--accent);border-radius:7px;padding:3px 7px;white-space:nowrap}
+.ev .sys.ia{background:#5d636b}.ev .sys.hum{background:var(--warn)}
+.ev .res{color:var(--muted);font-size:13px;display:block;margin-top:2px}
+.ev .t{color:var(--muted);font-size:12px;white-space:nowrap}
+.empty{color:var(--muted);font-size:14px;padding:6px 0}
+.kpis{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:12px}
+.kpi{background:var(--alt);border-radius:12px;padding:10px}
+.kpi b{display:block;font-size:20px}.kpi span{font-size:12.5px;color:var(--muted)}
+.flow{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.flow h4{margin:0 0 8px;font-size:13px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted)}
+.flow ol{margin:0;padding:0;list-style:none;display:grid;gap:6px;counter-reset:s}
+.flow li{counter-increment:s;font-size:14px;padding:8px 10px 8px 34px;border-radius:10px;position:relative;background:var(--alt);line-height:1.35}
+.flow li::before{content:counter(s);position:absolute;left:9px;top:8px;width:18px;height:18px;border-radius:50%;background:#fff;border:1px solid var(--line);font-size:11px;display:grid;place-items:center;color:var(--muted)}
+.flow .after li{background:var(--soft)}
+.flow .after li::before{background:var(--accent);color:#fff;border-color:var(--accent)}
+.pain{margin:12px 0 0;font-size:13.5px;color:var(--muted);background:#f6f7f8;border-radius:10px;padding:9px 11px}
+.cta{display:flex;gap:10px;flex-wrap:wrap}
+/* telefone */
+.phone{border-radius:34px;background:#0E1A1F;padding:10px;box-shadow:0 20px 50px rgba(14,17,22,.22);position:sticky;top:14px}
+.screen{border-radius:26px;overflow:hidden;height:min(700px,calc(100vh - 220px));min-height:500px;display:flex;flex-direction:column;background:#EFEAE2}
+.ph{display:flex;align-items:center;gap:10px;padding:12px 14px;color:#fff;background:#008069}
+.av{width:36px;height:36px;border-radius:50%;background:#fff;color:var(--accent);display:grid;place-items:center;font-weight:700;flex:none}
+.ph b{display:block;font-size:15px}.ph small{font-size:12px;opacity:.85}
+.msgs{flex:1;overflow:auto;padding:14px 10px;display:flex;flex-direction:column;gap:6px;background:#EFEAE2 radial-gradient(rgba(0,0,0,.035) 1px,transparent 1px) 0 0/16px 16px}
+.day{align-self:center;font-size:11.5px;background:#fff;border-radius:8px;padding:4px 10px;color:#54656F;margin-bottom:4px}
+.b{max-width:84%;padding:7px 10px 6px;border-radius:10px;font-size:14.5px;line-height:1.4;box-shadow:0 1px 1px rgba(0,0,0,.08);animation:in .25s ease;word-wrap:break-word}
+@keyframes in{from{opacity:0;transform:translateY(6px)}}
+.b.a{background:#fff;align-self:flex-start;border-top-left-radius:3px}
+.b.c{background:#D9FDD3;align-self:flex-end;border-top-right-radius:3px}
+.b .tm{display:block;text-align:right;font-size:10.5px;color:#667781;margin-top:2px}
+.b table{border-collapse:collapse;width:100%;margin:6px 0;font-size:13.5px}
+.b td{padding:3px 0;border-bottom:1px dashed #E3E7E8;vertical-align:top}.b td:last-child{text-align:right;white-space:nowrap;padding-left:8px}
+.b .tot td{font-weight:700;border:0}
+.b .s{color:#667781;font-size:12.5px}
+.att{width:190px;border-radius:8px;overflow:hidden;background:#fff;border:1px solid #E3E7E8;margin-bottom:4px}
+.att .paper{padding:10px 12px;font-family:Georgia,serif;font-size:11px;line-height:1.5;color:#334;background:repeating-linear-gradient(#fff 0 17px,#EEF3F4 17px 18px)}
+.att .paper b{font-family:"Inter Tight",sans-serif;font-size:11.5px}
+.typing{align-self:flex-start;background:#fff;border-radius:10px;padding:10px 12px;display:flex;gap:4px}
+.typing i{width:6px;height:6px;border-radius:50%;background:#9AA6AC;animation:bl 1s infinite}.typing i:nth-child(2){animation-delay:.15s}.typing i:nth-child(3){animation-delay:.3s}
+@keyframes bl{50%{opacity:.25}}
+.sugg{display:flex;gap:6px;overflow-x:auto;padding:8px 10px 2px;background:#F0F2F5;scrollbar-width:none}
+.sugg button{flex:none;border:1px solid #C9D3D6;background:#fff;border-radius:99px;padding:7px 12px;font-size:13.5px;cursor:pointer;color:#0B5E52}
+.sugg .lbl{flex:none;font-size:11.5px;color:#667781;align-self:center;padding-right:2px}
+.bar{display:flex;gap:8px;padding:8px 10px 10px;background:#F0F2F5}
+.bar input{flex:1;border:0;border-radius:22px;padding:11px 14px;font-size:15px;background:#fff;min-height:auto}
+.send{width:44px;height:44px;border-radius:50%;border:0;background:#008069;color:#fff;cursor:pointer;flex:none;font-size:18px}
+.handoff{align-self:center;font-size:12px;background:#f1f2f3;color:#2a2f36;border-radius:8px;padding:5px 10px;text-align:center;max-width:90%}
+/* temas por canal */
+.th-instagram .ph{background:#fff;color:#111;border-bottom:1px solid #EEE}.th-instagram .av{background:linear-gradient(45deg,#F58529,#DD2A7B,#8134AF);color:#fff}
+.th-instagram .msgs{background:#fff}.th-instagram .b.a{background:#EFEFEF;box-shadow:none;border-radius:18px}.th-instagram .b.c{background:linear-gradient(90deg,#7B3FE4,#A03FE4);color:#fff;border-radius:18px;box-shadow:none}
+.th-instagram .b.c .tm{color:rgba(255,255,255,.75)}.th-instagram .send{background:#7B3FE4}.th-instagram .sugg button{color:#7B3FE4}
+.th-site .ph{background:var(--ink)}.th-site .msgs{background:var(--alt)}.th-site .b.a{border-radius:14px}.th-site .b.c{background:var(--accent);color:#fff;border-radius:14px}.th-site .b.c .tm{color:rgba(255,255,255,.75)}.th-site .send{background:var(--accent)}.th-site .sugg button{color:var(--accent)}
+.th-email .ph{background:#1A73E8}.th-email .msgs{background:#fff}.th-email .b{max-width:96%;border-radius:8px;box-shadow:none;border:1px solid #E3E7E8}.th-email .b.c{background:#F1F6FE}.th-email .b::before{display:block;font-size:11.5px;color:#667781;margin-bottom:4px}
+.th-email .b.a::before{content:"De: atendimento · para: você"}.th-email .b.c::before{content:"De: você"}.th-email .send{background:#1A73E8}
+.th-telefone .ph{background:#202124}.th-telefone .msgs{background:#2A2D31}.th-telefone .b{background:#3A3E43!important;color:#E8EAED;box-shadow:none}.th-telefone .b .tm{color:#9AA0A6}
+.th-telefone .b.a::before{content:"Agente de voz";display:block;font-size:11.5px;color:#8AB4F8;margin-bottom:3px}.th-telefone .b.c::before{content:"Cliente";display:block;font-size:11.5px;color:#81C995;margin-bottom:3px}
+.th-telefone .day{background:#3A3E43;color:#E8EAED}.th-telefone .send{background:#1E8E3E}
+/* modal */
+.modal{position:fixed;inset:0;background:rgba(14,17,22,.55);display:grid;place-items:center;padding:16px;z-index:9}
+.mbox{background:#fff;border-radius:20px;max-width:460px;width:100%;padding:22px}
+.mbox h3{margin:0 0 8px;font-size:22px}.mbox p{color:var(--muted);line-height:1.5;margin:0 0 14px}
+.mbox label{font-size:13px;color:var(--muted);display:block;margin:10px 0 4px}
+.mbox select{width:100%;border:1.5px solid var(--line);border-radius:12px;padding:11px;font:inherit}
+.gear{position:fixed;right:10px;bottom:10px;border:0;background:transparent;color:#AEBBC0;font-size:16px;cursor:pointer}
+.aion{font-size:11.5px;background:var(--soft);color:var(--accent);border-radius:99px;padding:3px 8px;margin-left:8px}
+
+.howl{margin:4px 0 6px;padding:0;list-style:none;counter-reset:h;display:grid;gap:10px}
+.howl li{counter-increment:h;position:relative;padding:12px 14px 12px 50px;background:var(--alt);border-radius:12px;line-height:1.45}
+.howl li::before{content:counter(h);position:absolute;left:14px;top:12px;width:24px;height:24px;border-radius:50%;background:var(--ink);color:#fff;font-size:13px;font-weight:600;display:grid;place-items:center}
+.howl b{display:block;font-size:15.5px}.howl span{color:var(--muted);font-size:14px}
+.center{text-align:center;padding:36px 0}.orb.sm{width:56px;height:56px;margin-bottom:16px}
+.cocard{display:flex;gap:14px;align-items:flex-start;border:1px solid var(--line);border-radius:14px;padding:16px;background:var(--alt)}
+.cocard b{font-size:18px;font-family:var(--display);font-weight:600}.cocard p{margin:4px 0 6px;line-height:1.45;color:var(--ink2)}.cocard small{display:block;color:var(--muted);font-size:12.5px}
+.av.lg{width:46px;height:46px;font-size:20px;background:var(--ink);color:#fff}
+.script{background:var(--alt);border:1px solid var(--line);border-radius:14px;padding:14px 16px;font-size:14.5px;line-height:1.5}
+.script ol{margin:6px 0 8px;padding-left:20px}.script i{color:var(--muted);font-size:13.5px}
+.recwrap{display:flex;align-items:center;gap:16px;margin:18px 0 12px}
+.recwrap b{display:block}.recwrap small{color:var(--muted);font-variant-numeric:tabular-nums}
+.recbtn{width:78px;height:78px;border-radius:50%;border:0;background:var(--accent);color:#fff;cursor:pointer;flex:none;display:grid;place-items:center;box-shadow:0 8px 22px rgba(14,17,22,.25);transition:.2s}
+.recbtn.on{background:#0e1116;box-shadow:0 0 0 0 rgba(229,72,77,.5);animation:ring 1.4s infinite}
+@keyframes ring{70%{box-shadow:0 0 0 18px rgba(229,72,77,0)}100%{box-shadow:0 0 0 0 rgba(229,72,77,0)}}
+.heard{display:block;font-size:12.5px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);margin:4px 0 6px}
+#tr{padding-right:14px}
+.transcript{min-height:84px;max-height:180px;overflow:auto;border:1.5px dashed var(--line);border-radius:12px;padding:12px;font-size:15px;line-height:1.5}
+.phd{color:var(--accent2)}.warn{background:#f1f2f3;border-radius:10px;padding:10px 12px;font-size:14px}
+.cfm label{display:block;font-size:12.5px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);margin:14px 0 6px}
+.cfm label em{text-transform:none;letter-spacing:0;color:var(--warn);font-style:normal}
+.cfmco{margin:0;line-height:1.4}.wrapnav{flex-wrap:wrap}
+
+.form.solo{max-width:600px;margin:24px auto 0}
+.form.landing{max-width:880px;border:0;box-shadow:none;background:transparent;padding:6vh 0 0;text-align:left}
+.lh{font-family:var(--display);font-weight:500;font-size:clamp(36px,5.4vw,68px);line-height:1;letter-spacing:-.04em;margin:0 0 20px}
+.lh span{color:#9aa0a8}
+.steps3{list-style:none;counter-reset:k;padding:0;margin:0 0 32px;display:grid;gap:12px}
+.steps3>li{counter-increment:k;display:flex;gap:14px;align-items:flex-start;font-size:clamp(15.5px,1.5vw,18px);line-height:1.45;color:var(--ink2)}
+.steps3 li b{color:var(--ink)}.steps3 li>div>b{display:block}.steps3 li span{color:var(--muted)}
+.sub{margin:4px 0 0;padding-left:18px;color:var(--muted);list-style:disc}.sub li{margin:2px 0;display:list-item}
+.eyebrow{text-transform:uppercase;letter-spacing:.08em;font-size:13px;color:var(--muted);margin:0 0 14px!important}
+.lsub{font-size:clamp(16px,1.6vw,19px);line-height:1.5;color:var(--ink2);margin:0 0 28px!important;max-width:680px}
+.lsub b{color:var(--ink)}
+.steps3>li::before{content:counter(k);flex:none;width:30px;height:30px;border-radius:50%;border:1.5px solid var(--ink);display:grid;place-items:center;font-size:14px;font-weight:600;color:var(--ink)}
+.btn.big{padding:18px 30px;font-size:18px}
+.landing p{margin:18px 0 0}
+
+.form.talk{max-width:640px;text-align:center;padding:28px 24px}
+.pills{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-bottom:28px}
+.pills span{font-size:13px;border:1.5px solid var(--line);border-radius:99px;padding:6px 12px;color:var(--muted);transition:.25s}
+.pills span.now{border-color:var(--ink);color:var(--ink);font-weight:600}
+.pills span.ok{background:var(--ink);border-color:var(--ink);color:#fff}
+.pills span.ok::before{content:"✓ "}
+.prompt{font-family:var(--display);font-weight:500;letter-spacing:-.03em;font-size:clamp(26px,3.6vw,38px);line-height:1.08;margin:0 0 8px}
+.prompt.pop{animation:pop .45s ease}@keyframes pop{from{opacity:0;transform:translateY(8px)}}
+.hint{color:var(--muted);margin:0 0 22px;font-size:16px}
+.co.mini{display:flex;gap:10px;align-items:center;justify-content:center;text-align:left;font-size:14px;background:var(--alt);border-radius:12px;padding:10px 14px;margin:0 auto 22px;max-width:520px}
+.okb{flex:none;width:22px;height:22px;border-radius:50%;background:var(--ink);color:#fff;display:grid;place-items:center;font-size:12px}
+.spin{flex:none;width:18px;height:18px;border-radius:50%;border:2px solid var(--line);border-top-color:var(--ink);animation:spin .8s linear infinite}
+.micwrap{position:relative;width:132px;height:132px;margin:0 auto}
+.micbig{position:absolute;inset:10px;border-radius:50%;border:0;background:var(--ink);color:#fff;cursor:pointer;display:grid;place-items:center;box-shadow:0 10px 30px rgba(14,17,22,.22);transition:background .2s,color .2s,transform .15s;z-index:1}
+.micbig:active{transform:scale(.96)}
+.micbig svg{width:42px;height:42px}
+.micbig .stop{display:none;width:30px;height:30px;border-radius:6px;background:var(--ink)}
+.micwrap.on .micbig{background:#fff;color:var(--ink);border:2px solid var(--ink)}
+.micwrap.on .micbig svg{display:none}.micwrap.on .micbig .stop{display:block}
+.micwrap.starting .micbig{background:#fff;color:var(--accent2);border:2px dashed var(--accent2)}
+.micwrap.starting .ring{animation:none}
+.micwrap .ring{position:absolute;inset:10px;border-radius:50%;border:2px solid var(--ink);opacity:0}
+.micwrap.on .ring{animation:wave 1.8s ease-out infinite}.micwrap.on .ring.r2{animation-delay:.6s}.micwrap.on .ring.r3{animation-delay:1.2s}
+@keyframes wave{0%{transform:scale(1);opacity:.35}100%{transform:scale(1.45);opacity:0}}
+.status{display:inline-flex;align-items:center;gap:8px;margin:14px 0 4px;font-size:15px;font-weight:600}
+.status small{display:block;font-weight:400;color:var(--muted);font-size:13.5px}
+.bars{display:none;gap:3px;align-items:flex-end;height:16px}.micwrap.on~.status .bars{display:inline-flex}
+.bars i{width:3px;height:4px;background:var(--ink);border-radius:2px;transition:height .12s}
+.micwrap.on~.status .bars i{animation:eq .9s ease-in-out infinite}
+.micwrap.on~.status .bars i:nth-child(2){animation-delay:.15s}.micwrap.on~.status .bars i:nth-child(3){animation-delay:.3s}.micwrap.on~.status .bars i:nth-child(4){animation-delay:.45s}
+@keyframes eq{0%,100%{height:4px}50%{height:16px}}
+.miclbl{color:var(--muted);margin:0 0 18px;font-size:14px}
+.live{min-height:56px;font-size:17px;line-height:1.5;color:var(--ink2);text-align:left;background:var(--alt);border-radius:12px;padding:12px 14px;margin-bottom:6px}
+.live:empty::before{content:"O que você falar aparece aqui…";color:var(--accent2)}
+.talk textarea{margin-top:8px}
+.talk .nav{margin-top:18px}
+.tomline{margin:8px 0 0!important;font-size:13.5px;color:var(--ink)!important;background:#fff;border:1px solid var(--line);border-radius:10px;padding:7px 10px}
+.cocard .example{margin-top:6px;font-size:13px}
+.btn.big svg{margin-right:2px}
+
+/* simulação: palco limpo */
+.simtop{display:flex;justify-content:space-between;align-items:flex-end;gap:20px;flex-wrap:wrap;margin:8px 0 26px}
+.simtop h2{font-size:clamp(28px,3.4vw,44px);line-height:1.02;margin:0 0 8px;letter-spacing:-.035em}
+.simtop h2 span{color:#9aa0a8}
+.simtop p#simSub{margin:0;color:var(--muted);font-size:16px}
+.seg{display:inline-flex;background:var(--alt);border-radius:12px;padding:4px;gap:2px}
+.seg button{border:0;background:transparent;border-radius:9px;padding:9px 14px;font-size:14px;cursor:pointer;color:var(--muted)}
+.seg button.on{background:#fff;color:var(--ink);font-weight:600;box-shadow:0 1px 3px rgba(14,17,22,.12)}
+.stage{display:grid;grid-template-columns:400px minmax(0,1fr);gap:48px;align-items:start}
+.orch{background:var(--alt);border-radius:24px;padding:28px 30px;position:sticky;top:14px}
+.orch-head{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:22px}
+.orch-head span{font-family:var(--display);font-size:20px;font-weight:500;letter-spacing:-.02em}
+.orch-head small{color:var(--muted);font-size:13px}
+.rail{display:flex;align-items:center;flex-wrap:nowrap;gap:0;margin-bottom:26px;overflow-x:auto;scrollbar-width:none;padding:6px 2px}
+.rail .nd{display:flex;flex-direction:column;align-items:center;gap:6px;min-width:62px;flex:none}
+.rail .dot{width:54px;height:54px;border-radius:16px;background:#fff;border:1.5px solid var(--line);display:grid;place-items:center;font-weight:700;font-size:15px;color:var(--ink);transition:.25s;position:relative}
+.rail .nd small{font-size:12px;color:var(--muted);max-width:90px;text-align:center;line-height:1.2}
+.rail .nd.agent .dot{background:var(--ink);color:#fff;border-color:var(--ink);border-radius:50%}
+.rail .nd.hit .dot{background:var(--ink);color:#fff;border-color:var(--ink);transform:scale(1.08)}
+.rail .nd.hit .dot::after{content:"";position:absolute;inset:-6px;border-radius:20px;border:2px solid var(--ink);animation:wave 1s ease-out}
+.rail .nd.used:not(.hit) .dot{border-color:var(--ink)}
+.rail .wire{flex:1;min-width:8px;height:2px;background:var(--line);margin:0 2px 22px;position:relative;overflow:hidden}
+.rail .wire.flow::after{content:"";position:absolute;top:0;left:-40%;width:40%;height:100%;background:var(--ink);animation:run .6s linear}
+@keyframes run{to{left:100%}}
+.feed{list-style:none;margin:0 0 24px;padding:0;display:grid;gap:0;align-content:start;min-height:150px}
+.feed li{display:grid;grid-template-columns:auto 1fr auto;gap:12px;align-items:baseline;padding:11px 0;border-top:1px solid var(--line);font-size:15px;animation:in .35s ease;transition:opacity .3s}
+.feed li:nth-child(2){opacity:.6}.feed li:nth-child(3){opacity:.4}.feed li:nth-child(n+4){opacity:.22}
+.feed li.idle{display:block;color:var(--muted);border:0;font-size:15px}
+.feed .tg{font-size:11.5px;font-weight:700;text-transform:uppercase;letter-spacing:.05em;color:var(--muted);white-space:nowrap}
+.feed .res{display:block;color:var(--muted);font-size:13.5px;margin-top:2px}
+.feed .t{color:var(--muted);font-size:12.5px;font-variant-numeric:tabular-nums}
+.bignums{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;padding:20px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);margin-bottom:22px}
+.bignums b{display:block;font-family:var(--display);font-weight:500;font-size:clamp(30px,3.2vw,44px);letter-spacing:-.03em;line-height:1}
+.bignums span{color:var(--muted);font-size:13px}
+.orch-foot{display:flex;gap:10px;flex-wrap:wrap;justify-content:space-between;align-items:center}
+.btn.line{border:1.5px solid var(--ink);color:var(--ink);padding:12px 16px}
+.restart{display:block;margin-top:14px;color:var(--muted)}
+.mbox.wide{max-width:760px}
+.th-telefone .ph{background:var(--ink)}.th-telefone .msgs{background:var(--alt)}.th-telefone .b{background:#fff!important;color:var(--ink);box-shadow:0 1px 1px rgba(0,0,0,.06)}.th-telefone .b.c{background:#e9eaec!important}
+.th-telefone .b .tm{color:var(--muted)}.th-telefone .b.a::before{color:var(--muted)}.th-telefone .b.c::before{color:var(--muted)}.th-telefone .day{background:#fff;color:var(--muted)}.th-telefone .send{background:var(--ink)}.th-telefone .sugg button{color:var(--ink)}
+@media (max-width:900px){.stage{grid-template-columns:minmax(0,1fr);gap:16px}.orch{position:static;padding:20px}.simtop{margin-bottom:14px}}
+
+/* cabeçalho igual ao persint.ai */
+.top{display:block;padding:0;background:#fffffff5;backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);box-shadow:inset 0 -1px 0 #dedfdf;border:0;position:sticky;top:0;z-index:8}
+.toprow{width:100%;max-width:1440px;margin-inline:auto;padding-inline:max(40px,env(safe-area-inset-left,0px));min-height:76px;display:flex;align-items:center;justify-content:space-between;gap:32px}
+.top .brand{color:#0b0d10;text-decoration:none;font-size:1.76rem;transform:translateY(-3px)}
+.topbtn{display:inline-flex;align-items:center;min-height:42px;padding:8px 18px;font:500 .875rem/1.4 Inter,"Helvetica Neue",Arial,sans-serif;background:#0b0d10;color:#fff;text-decoration:none;transition:background-color .2s}
+.topbtn:hover{background:#2a2f36}
+@media (max-width:900px){.toprow{padding-inline:max(20px,env(safe-area-inset-left,0px));min-height:68px;gap:12px}.top .brand{font-size:1.5rem}.topbtn{padding-inline:12px;font-size:.8125rem}}
+
+.lg{width:26px;height:26px;display:block;object-fit:contain}
+.lg.fav{border-radius:6px;filter:grayscale(1) contrast(1.1)}
+.lg.glyph{color:var(--ink)}
+.rail .dot{font-size:13px}
+.rail .nd.hit .dot .lg:not(.fav),.rail .nd.agent .dot .lg{filter:invert(1)}
+.rail .nd.hit .dot .lg.fav{filter:grayscale(1) invert(1)}
+.rail .nd.hit .dot .glyph{filter:none;color:#fff}
+.seg button{display:inline-flex;align-items:center;gap:7px}.seg .lg{width:16px;height:16px}
+.lgchip{display:inline-flex;align-items:center;gap:7px}.lgchip .lg{width:16px;height:16px}.lgchip.on .lg:not(.glyph){filter:invert(1)}.lgchip.on .glyph{color:#fff}
+.tagx .lg{width:15px;height:15px}
+
+.colg{flex:none;width:44px;height:44px;border-radius:12px;background:#fff;border:1px solid var(--line);display:grid;place-items:center;overflow:hidden;font-weight:700}
+.colg img{width:30px;height:30px;object-fit:contain}
+.colg.big{width:56px;height:56px;border-radius:14px}.colg.big img{width:38px;height:38px}
+.co.mini{gap:12px;padding:12px 14px}
+.co.mini.found{animation:found .6s cubic-bezier(.2,.9,.3,1.3)}
+.co.mini.found .colg{animation:logoin .7s cubic-bezier(.2,.9,.3,1.4) .1s both}
+.co.mini.found .okb{animation:logoin .5s ease .45s both}
+@keyframes found{from{transform:translateY(10px) scale(.97);opacity:0}}
+@keyframes logoin{from{transform:scale(.3) rotate(-12deg);opacity:0}}
+.co.mini .okb{margin-left:auto}
+.cocard .colg.big{animation:logoin .6s cubic-bezier(.2,.9,.3,1.4)}
+.tlogo{width:1em;height:1em;object-fit:contain;vertical-align:-.12em;margin-right:.25em;border-radius:.18em;animation:logoin .7s cubic-bezier(.2,.9,.3,1.4)}
+.av img{width:24px;height:24px;object-fit:contain}
+
+.cta-box{background:var(--ink);color:#fff;padding:22px 24px;margin-bottom:16px}
+.cta-box p{margin:0 0 16px;color:#c9ccd1;font-size:14.5px;line-height:1.5;max-width:440px}
+.ctabig{width:100%;display:flex;justify-content:space-between;align-items:center;gap:12px;min-height:54px;padding:14px 20px;background:#fff;color:var(--ink);border:0;cursor:pointer;font:600 17px/1.2 var(--display);letter-spacing:-.01em;transition:background-color .2s}
+.ctabig:hover{background:#e5e6e8}
+.ctabig span:last-child{font-size:20px;transition:transform .2s}.ctabig:hover span:last-child{transform:translateX(4px)}
+.restart2{color:var(--muted)}
+.rail .dot.pmark{font-family:Manrope,"Helvetica Neue",Arial,sans-serif;font-weight:700;font-size:28px;line-height:1;padding-bottom:3px}
+.rail .nd.agent .dot{width:62px;height:62px;font-size:22px}
+.rail .nd.agent.haslogo .dot{background:#fff;border:2px solid var(--ink)}
+.rail .nd.agent .colog{width:36px;height:36px;object-fit:contain;filter:none!important}
+.rail .nd.agent.hit .dot{background:#fff;color:var(--ink)}.rail .nd.agent:not(.haslogo).hit .dot{background:var(--ink);color:#fff}
+.rail .nd.agent small{font-weight:600;color:var(--ink);white-space:nowrap;max-width:none}.rail .nd.agent.hit .dot::after{border-radius:50%}
+html,body{overflow-x:hidden}
+.hero>*,.grid>*,.side>*,.simhead>*{min-width:0}
+@media (max-width:900px){
+ .hero{grid-template-columns:minmax(0,1fr)}.hero .intro .check{display:none}
+ .grid{grid-template-columns:minmax(0,1fr)}.mtabs{display:flex}
+ .simhead>div:last-child{justify-items:start!important}
+ .phone{position:static;padding:0;background:none;box-shadow:none}.screen{border-radius:18px;height:calc(100vh - 230px);min-height:460px}
+ .side>.panel{display:none}.side>.panel.mshow{display:block}
+ .simhead .chtabs{width:100%}
+ [data-mview]:not(.mshow){display:none}
+}
+@media (min-width:901px){[data-mview]{display:block}.side{display:grid}}
+</style>
+</head>
+<body>
+<header class="top"><div class="toprow"><a class="brand" href="https://persint.ai" target="_blank" rel="noopener" aria-label="Persint"><i aria-hidden="true">π</i><span aria-hidden="true">Persınt</span></a><a class="topbtn" href="https://wa.me/5511955078058" target="_blank" rel="noopener">Fale conosco</a></div></header>
+
+<!-- ENTRADA -->
+<main class="wrap" id="intake">
+ <section class="form solo" id="card" aria-live="polite"></section>
+</main>
+
+<!-- CARREGANDO -->
+<main class="wrap hidden" id="loading">
+ <div class="load"><div>
+  <div class="orb"></div>
+  <h2 style="margin:0 0 18px;font-size:26px">Montando o seu agente…</h2>
+  <ul class="lsteps" id="lsteps"></ul>
+ </div></div>
+</main>
+
+<!-- SIMULAÇÃO -->
+<main class="wrap hidden" id="sim">
+ <div class="simtop">
+  <div><p class="eyebrow">Simulação ao vivo · dados fictícios</p><h2 id="simTitle"></h2><p id="simSub">Você é o cliente. Toque numa sugestão ou escreva.</p></div>
+  <div class="seg" id="chtabs" role="tablist" aria-label="Canal"></div>
+ </div>
+ <div class="mtabs" id="mtabs"><button data-v="phone" class="on">Conversa</button><button data-v="ev">Bastidores</button></div>
+ <div class="stage">
+  <div class="phone mshow" data-mview="phone" id="phoneWrap">
+   <div class="screen" id="screen">
+    <div class="ph"><div class="av" id="av">A</div><div><b id="phName"></b><small id="phSub"></small></div></div>
+    <div class="msgs" id="msgs"></div>
+    <div class="sugg" id="sugg"></div>
+    <form class="bar" id="bar"><input id="msgIn" autocomplete="off" placeholder="Escreva como se fosse seu cliente…"><button class="send" aria-label="Enviar">➤</button></form>
+   </div>
+  </div>
+  <section class="orch" data-mview="ev" id="pEv">
+   <div class="orch-head"><span>Bastidores do agente</span><small id="evCount">esperando o cliente</small></div>
+   <div class="rail" id="rail"></div>
+   <ol class="feed" id="ev"><li class="idle">Mande a primeira mensagem e veja o agente trabalhar nos seus sistemas.</li></ol>
+   <div class="bignums"><div><b id="kTime">0s</b><span>tempo do agente</span></div><div><b id="kSys">0</b><span>sistemas consultados</span></div><div><b id="kHum">0</b><span>atendentes envolvidos</span></div></div>
+   <div class="cta-box"><p>Construímos este agente de verdade: com as regras da sua empresa, integrado aos seus sistemas e testado com o seu time.</p><button class="ctabig" id="ctaTalk" type="button"><span id="ctaTxt">Construir o meu agente</span><span aria-hidden="true">→</span></button></div>
+   <div class="orch-foot"><button class="btn ghost line" id="openFlow" type="button">Hoje × com o agente</button><button class="example restart2" id="restart" type="button">Simular outra jornada</button></div>
+  </section>
+ </div>
+</main>
+
+<div class="modal hidden" id="mFlow"><div class="mbox wide">
+ <h3>A sua jornada</h3>
+ <div class="flow"><div><h4>Hoje</h4><ol id="fBefore"></ol></div><div class="after"><h4>Com o agente</h4><ol id="fAfter"></ol></div></div>
+ <p class="pain hidden" id="fPain"></p>
+ <div class="cta" style="margin-top:16px"><button class="btn ghost" data-close>Fechar</button></div>
+</div></div>
+
+<div class="modal hidden" id="mTalk"><div class="mbox">
+ <h3>Vamos conversar</h3>
+ <p>Procure o time da Persint no nosso estande: mostramos como seria esse agente na sua operação.</p>
+ <div class="cta"><a class="btn pri hidden" id="waLink" target="_blank" rel="noopener">Chamar no WhatsApp</a><button class="btn ghost" data-close>Fechar</button></div>
+</div></div>
+
+<div class="modal hidden" id="mCfg"><div class="mbox">
+ <h3>Modo IA (estande)</h3>
+ <p>Com uma chave da API, a simulação é gerada pela IA a partir do relato. Sem chave, usa o motor local. A chave fica só neste navegador.</p>
+ <label for="cfgKey">Chave da API Anthropic</label><input type="text" id="cfgKey" placeholder="sk-ant-…" autocomplete="off">
+ <label for="cfgModel">Modelo</label><select id="cfgModel"><option value="claude-haiku-5-5">Haiku 5.5 (mais rápido)</option><option value="claude-opus-5-5">Opus 5.5 (mais completo)</option></select>
+ <label for="cfgWa">WhatsApp da Persint (opcional, só números com DDI)</label><input type="text" id="cfgWa" placeholder="5511999999999">
+ <div class="cta" style="margin-top:14px"><button class="btn pri" id="cfgSave">Salvar</button><button class="btn ghost" id="cfgClear">Remover chave</button><button class="btn ghost" data-close>Fechar</button></div>
+</div></div>
+<button class="gear" id="gear" aria-label="Configurações">⚙</button>
+
+<script type="module">
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const brl=v=>v.toLocaleString('pt-BR',{style:'currency',currency:'BRL'});
+const sleep=ms=>new Promise(r=>setTimeout(r,ms));
+let cfg={};try{cfg=JSON.parse(localStorage.getItem('persint-demo-cfg')||'{}')}catch{}
+if(!cfg.wa)cfg.wa='5511955078058';
+const saveCfg=()=>{try{localStorage.setItem('persint-demo-cfg',JSON.stringify(cfg))}catch{}};
+
+/* ---------- ENTRADA POR VOZ, NUMA TELA SÓ: a pessoa fala e a tela avança sozinha ---------- */
+const CHANNELS=[['whatsapp','WhatsApp'],['instagram','Instagram'],['site','Chat do site'],['email','E-mail'],['telefone','Telefone']];
+const SYS_SUGG=['Blip','ERP','CRM','Planilha','Salesforce','HubSpot','TOTVS','SAP'];
+const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+const blank=()=>({view:'how',site:'',nome:'',desc:'',fonte:'',logo:'',tom:null,jornada:'',canais:[],sistemas:[],transcript:'',canaisAuto:false});
+const st=blank();
+const EXAMPLE={site:'persint.ai',logo:'',nome:'Persint',desc:'Constrói agentes de IA que operam a jornada do cliente: vendas, relacionamento e atendimento.',fonte:'exemplo',tom:{formal:false,emoji:false,exclam:false,publico:'',resumo:'Direto e próximo, sem emojis'},jornada:'Qualificação de leads. O lead chega pelo WhatsApp, a equipe responde, faz as perguntas de qualificação, registra tudo no CRM e agenda a reunião no Google Agenda. Quando demora, o lead esfria.',canais:['whatsapp'],sistemas:['CRM','Google Agenda']};
+const card=$('#card');
+const MIC='<svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg>';
+const PROMPTS={
+ site:['Fale o site da sua empresa','Ex.: “persint ponto ai”'],
+ jornada:['Agora conte uma jornada do seu cliente','O que o cliente pede e como isso acontece hoje, passo a passo.'],
+ canal:['Por qual canal o cliente fala com vocês nessa jornada?','WhatsApp, telefone, e-mail, Instagram, chat do site…'],
+ sistemas:['Quais sistemas a sua equipe usa nessa jornada?','Plataforma de atendimento, ERP, CRM, planilha…'],
+ done:['Perfeito, entendemos tudo.','Se quiser, complete. Seguimos em instantes…']
+};
+const LABELS=[['site','Site'],['jornada','Jornada'],['canal','Canal'],['sistemas','Sistemas']];
+function view(v){if(v!=='talk'){stopRec();releaseMic()}st.view=v;render()}
+function render(){
+ const v=st.view;card.classList.remove('landing','talk');let h='';
+ if(v==='how'){
+  card.classList.add('landing');
+  card.innerHTML=`<h1 class="lh">Veja um agente de IA<br><span>atendendo seus clientes</span><br>em 60 segundos.</h1>
+  <p class="lsub">Na jornada do seu cliente, no seu canal, com os seus sistemas.</p>
+  <ol class="steps3">
+   <li><div><b>Toque no microfone e fale o site da sua empresa.</b></div></li>
+   <li><div><b>Conte uma jornada específica do seu cliente:</b><ul class="sub"><li>Como ela acontece hoje, passo a passo</li><li><b>O canal</b> que o cliente usa nessa jornada</li><li><b>Os sistemas</b> que a sua equipe usa nessa jornada</li></ul></div></li>
+   <li><div><b>Confirme e veja o agente atendendo um cliente seu.</b></div></li>
+  </ol>
+  <button class="btn pri big" data-act="start" type="button">${SR?MIC.replace('34','20').replace('34','20'):''} Começar a falar</button>
+  <p><button class="example" data-act="example" type="button">Ver um exemplo pronto</button></p>`;
+  return;
+ }
+ if(v==='talk'){
+  card.classList.add('talk');
+  card.innerHTML=`<div class="pills" id="pills">${LABELS.map(([k,l])=>`<span data-p="${k}">${l}</span>`).join('')}</div>
+  <h2 class="prompt" id="prompt"></h2><p class="hint" id="hint"></p>
+  <div class="co mini hidden" id="coMini"></div>
+  ${SR?`<div class="micwrap" id="micwrap"><span class="ring"></span><span class="ring r2"></span><span class="ring r3"></span><button class="micbig" id="recbtn" data-act="rec" type="button" aria-label="Microfone">${MIC}<span class="stop"></span></button></div>
+  <div class="status" id="status"><span class="bars" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span id="recLbl">Toque no microfone e comece a falar</span></div>
+  <p class="miclbl" id="recSub">O que você falar aparece logo abaixo.</p>`:`<p class="warn">Este navegador não libera o microfone aqui. Escreva abaixo tudo de uma vez.</p>`}
+  <div class="live" id="live" aria-live="polite"></div>
+  <textarea id="typed" class="${SR?'hidden':''}" rows="4" placeholder="Site, jornada, canal e sistemas…"></textarea>
+  <p class="err" id="err"></p>
+  <div class="nav"><button class="btn ghost" data-act="how" type="button">← Voltar</button><span style="display:flex;gap:6px">${SR?`<button class="btn ghost" data-act="type" type="button">Prefiro digitar</button>`:''}<button class="btn pri" data-act="finish" id="finishBtn" type="button" disabled>Concluir →</button></span></div>`;
+  syncTalk();return;
+ }
+ if(v==='extract'){card.innerHTML=`<div class="center"><div class="orb sm"></div><h2 class="q">Organizando o que você falou…</h2></div>`;return}
+ if(v==='confirm'){
+  h=`<h2 class="q">Entendemos assim. Procede?</h2><p class="qh">Toque em qualquer campo para corrigir.</p><div class="cfm">
+  <label>Empresa</label>${st.desc&&st.fonte!=='manual'?`<div class="cocard">${coLogo('colg big')}<div><b>${esc(st.nome)}</b><p>${esc(st.desc)}</p><small>${esc(st.site)}${st.fonte?' · fonte: '+esc(st.fonte):''}</small>${st.tom?.resumo?`<p class="tomline"><b>Tom de voz:</b> ${esc(st.tom.resumo)}. O agente vai falar assim.</p>`:''}<button class="example" data-act="co-no" type="button">Não é essa empresa</button></div></div>`
+   :`<p class="qh" style="margin:0 0 6px">${esc(st.site||'Site não identificado')}: em uma frase, o que a ${esc(st.nome||'empresa')} faz?</p><input type="text" id="cdesc" value="${esc(st.desc)}" placeholder="Ex.: agentes de IA para atendimento e vendas">`}
+  <label for="cj">Jornada</label><textarea id="cj" rows="4">${esc(st.jornada)}</textarea>
+  <label>Canal${st.canaisAuto?' <em>(não ouvimos nenhum; confira)</em>':''}</label><div class="chips">${CHANNELS.map(([id,l])=>`<button type="button" class="chip lgchip ${st.canais.includes(id)?'on':''}" data-ch="${id}">${logo(l)}${l}</button>`).join('')}</div>
+  <label>Sistemas</label><div class="tags" id="tags"></div><div class="field" style="margin-top:8px"><input type="text" id="sysIn" placeholder="Adicionar sistema e Enter"></div>
+  <div class="chips">${SYS_SUGG.filter(x=>!st.sistemas.some(y=>y.toLowerCase()===x.toLowerCase())).map(x=>`<button type="button" class="chip" data-sys="${esc(x)}">+ ${esc(x)}</button>`).join('')}</div></div>
+  <p class="err" id="err"></p><div class="nav wrapnav"><button class="btn ghost" data-act="rerec" type="button">Falar de novo</button><button class="btn pri" data-act="go" type="button">Sim, gerar meu agente →</button></div>`;
+  card.innerHTML=h;renderTags();
+ }
+}
+function renderTags(){const t=$('#tags');if(t)t.innerHTML=st.sistemas.length?st.sistemas.map((x,i)=>`<span class="tagx">${logo(x)}${esc(x)}<button type="button" data-rm="${i}" aria-label="Remover ${esc(x)}">×</button></span>`).join(''):'<span class="phd">Nenhum sistema identificado. Adicione abaixo.</span>'}
+function addSys(v){v.split(/[,;]+/).map(x=>x.trim()).filter(Boolean).forEach(x=>{if(!st.sistemas.some(y=>y.toLowerCase()===x.toLowerCase()))st.sistemas.push(x)})}
+const err=m=>{const e=$('#err');if(e)e.textContent=m};
+
+/* ---- entendimento ao vivo do que a pessoa fala ---- */
+const TLD='(?:com|net|org|io|ai|app|co|br|tech|digital|store|shop)';
+const titleCase=d=>{const b=d.split('.')[0].replace(/-/g,' ');return b.charAt(0).toUpperCase()+b.slice(1)};
+function analyze(text){
+ let t=(text||'').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'');
+ t=t.replace(new RegExp('\\s+(?:ponto|dot)\\s+(?='+TLD+'\\b)','g'),'.').replace(/\b(www)\s*\.?\s*/g,'');
+ const m=t.match(new RegExp('\\b([a-z0-9][a-z0-9-]{1,40})\\s*\\.\\s*('+TLD+')(?:\\s*\\.\\s*(br|ai))?\\b'));
+ const site=m?`${m[1]}.${m[2]}${m[3]?'.'+m[3]:''}`:'';
+ // o resto do relato começa depois do site; mantém o texto original (com acentos) proporcionalmente
+ const rest=m?(text||'').slice(Math.min((text||'').length,approxIndex(text,m.index+m[0].length,t))).trim():'';
+ const words=rest.split(/\s+/).filter(w=>w.length>1).length;
+ const ex=rest?extractLocal(rest):{canais:[],sistemas:[]};
+ return {site,rest,jornada:words>=12,canais:ex.canais,sistemas:ex.sistemas};
+}
+// mapeia posição do texto normalizado para o original contando palavras
+function approxIndex(orig,normPos,norm){
+ const wordsBefore=norm.slice(0,normPos).trim().split(/\s+/).length;
+ const parts=orig.split(/(\s+)/);let count=0,idx=0;
+ for(const p of parts){if(!/^\s+$/.test(p)&&p)count++;idx+=p.length;if(count>=wordsBefore)break}
+ // a fala "ponto com ponto br" vira várias palavras no original: avança enquanto forem partes do domínio
+ const tail=orig.slice(idx);const skip=tail.match(/^(\s*(ponto|com|br|net|org|io|ai|app|\.|barra)\b)*/i);
+ return idx+(skip?skip[0].length:0);
+}
+let live={site:'',rest:'',jornada:false,canais:[],sistemas:[]},lookupP=null,lookupSiteV='',silenceT=null,finishing=false;
+function missing(){if(!live.site)return 'site';if(!live.jornada)return 'jornada';if(!live.canais.length)return 'canal';if(!live.sistemas.length)return 'sistemas';return 'done'}
+function syncTalk(){
+ if(st.view!=='talk')return;
+ const k=missing(),[p,h]=PROMPTS[k];
+ const pr=$('#prompt');if(pr&&pr.textContent!==p){pr.textContent=p;pr.classList.remove('pop');void pr.offsetWidth;pr.classList.add('pop')}
+ $('#hint').textContent=h;
+ const done={site:!!live.site,jornada:live.jornada,canal:live.canais.length>0,sistemas:live.sistemas.length>0};
+ $$('#pills span').forEach(s=>{s.classList.toggle('ok',done[s.dataset.p]);s.classList.toggle('now',s.dataset.p===k)});
+ const extra={site:live.site,canal:live.canais.map(c=>CHANNELS.find(x=>x[0]===c)[1]).join(', '),sistemas:live.sistemas.join(', ')};
+ $$('#pills span').forEach(s=>s.title=extra[s.dataset.p]||'');
+ const fb=$('#finishBtn');if(fb)fb.disabled=!st.transcript.trim();
+}
+function onSpeech(full){
+ st.transcript=full;const a=analyze(full);live=a;
+ const lv=$('#live');if(lv){lv.textContent=full.length>260?'…'+full.slice(-260):full;}
+ if(a.site&&a.site!==lookupSiteV){lookupSiteV=a.site;st.site=a.site;st.nome=titleCase(a.site);st.desc='';st.fonte='';showMini('loading');
+  const mine=a.site;lookupP=lookupSite(a.site).then(r=>{if(mine!==lookupSiteV)return;if(r){st.nome=r.nome;st.desc=r.desc;st.fonte=r.fonte;st.tom=r.tom||null;st.logo=r.logo||favOf(st.site);showMini(r.desc?'ok':'none')}else{st.logo=favOf(st.site);st.fonte='manual';showMini('none')}})}
+ syncTalk();
+ clearTimeout(silenceT);if(missing()==='done')silenceT=setTimeout(()=>finish(),3200);
+}
+const coLogo=(cls='colg')=>st.logo?`<span class="${cls}"><img src="${esc(st.logo)}" alt="" onload="if(this.naturalWidth<=16)this.onerror()" onerror="this.parentNode.textContent='${esc((st.nome||'?').slice(0,1).toUpperCase())}'"></span>`:`<span class="${cls} ini">${esc((st.nome||'?').slice(0,1).toUpperCase())}</span>`;
+function showMini(s){const el=$('#coMini');if(!el)return;el.classList.remove('hidden');el.classList.remove('found');
+ el.innerHTML=s==='loading'?`<span class="spin"></span><span>Visitando <b>${esc(st.site)}</b>…</span>`:s==='ok'?`${coLogo()}<span><b>${esc(st.nome)}</b><br>${esc(st.desc.length>120?st.desc.slice(0,117)+'…':st.desc)}</span><span class="okb">✓</span>`:`${coLogo()}<span><b>${esc(st.site)}</b> · confirmamos os detalhes no final</span>`;
+ if(s!=='loading'){void el.offsetWidth;el.classList.add('found')}}
+
+/* ---- microfone contínuo ---- */
+let rec=null,recOn=false,recT0=0,finals='',MAXS=120;
+// Mantém o microfone aberto durante toda a fala: o reconhecimento só sinaliza "pode falar" quando o áudio já está chegando.
+let micStream=null,ready=false;
+async function warmMic(){
+ if(micStream||!navigator.mediaDevices?.getUserMedia)return true;
+ try{micStream=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:true,noiseSuppression:true,autoGainControl:true}});return true}
+ catch(e){err('Precisamos da permissão do microfone. Libere no navegador e toque de novo.');return false}
+}
+function releaseMic(){if(micStream){micStream.getTracks().forEach(t=>t.stop());micStream=null}}
+async function startRec(){
+ if(!SR||recOn)return;recOn=true;ready=false;recT0=Date.now();finals=st.transcript?st.transcript.trim()+' ':'';err('');
+ setMic('starting');
+ if(!(await warmMic())){recOn=false;setMic(false);return}
+ if(!recOn)return;
+ const go=()=>{rec=new SR();rec.lang='pt-BR';rec.interimResults=true;rec.continuous=true;rec.maxAlternatives=1;
+  const live=()=>{if(!ready&&recOn){ready=true;setMic(true)}};
+  rec.onaudiostart=live;rec.onstart=()=>setTimeout(live,250);rec.onspeechstart=live;
+  rec.onresult=ev=>{live();let interim='';for(let i=ev.resultIndex;i<ev.results.length;i++){const r=ev.results[i];if(r.isFinal)finals+=r[0].transcript.trim()+' ';else interim+=r[0].transcript}onSpeech((finals+interim).trim())};
+  rec.onerror=e=>{if(e.error==='not-allowed'||e.error==='service-not-allowed'){stopRec();err('Precisamos da permissão do microfone. Libere no navegador e toque de novo.')}};
+  // o navegador encerra a escuta após pausas: reabre na hora, sem mudar o estado da tela
+  rec.onend=()=>{if(recOn&&Date.now()-recT0<MAXS*1000){try{go()}catch{setTimeout(()=>{try{go()}catch{}},150)}}else if(recOn)stopRec()};
+  try{rec.start()}catch{}};
+ go();
+}
+function stopRec(){if(!recOn&&!rec)return;recOn=false;ready=false;try{rec&&rec.stop()}catch{}rec=null;setMic(false)}
+function setMic(state){
+ const w=$('#micwrap');if(!w)return;const on=state===true,starting=state==='starting';
+ w.classList.toggle('on',on);w.classList.toggle('starting',starting);
+ $('#recLbl').textContent=starting?'Preparando o microfone…':on?'Pode falar, estamos ouvindo':(st.transcript?'Pausado':'Toque no microfone e comece a falar');
+ $('#recSub').textContent=starting?'Espere esta mensagem mudar para começar.':on?'Toque no quadrado para pausar.':(st.transcript?'Toque no microfone para continuar.':'O que você falar aparece logo abaixo.');
+ $('#recbtn').setAttribute('aria-label',on?'Pausar':'Falar');
+}
+async function finish(){
+ if(finishing||st.view!=='talk')return;finishing=true;clearTimeout(silenceT);stopRec();
+ if(!(live.site&&live.jornada)){finishing=false;err(live.site?'Falta contar a jornada: o que o cliente pede e como acontece hoje.':'Falta o site da sua empresa. Ex.: “persint ponto ai”.');return}
+ view('extract');
+ if(lookupP)await Promise.race([lookupP,sleep(7000)]);
+ const x=await extract(live.rest);
+ st.jornada=x.jornada;st.sistemas=[...new Set(x.sistemas)];st.canais=x.canais.length?x.canais:['whatsapp'];st.canaisAuto=!x.canais.length;
+ if(!st.desc)st.fonte='manual';
+ finishing=false;view('confirm');
+}
+/* tom de voz a partir do texto do site */
+const EMOJI_RX=/[\u{1F300}-\u{1FAFF}\u{2600}-\u{27BF}]/gu;
+function prose(md){
+ return md.split('\n').map(l=>l.replace(/!\[[^\]]*\]\([^)]*\)/g,'').replace(/\[([^\]]*)\]\([^)]*\)/g,'$1').replace(/[*_#>`]/g,'').trim())
+  .filter(l=>l.split(/\s+/).length>=6&&!/cookie|privacidade|copyright|cnpj|todos os direitos/i.test(l)&&l!==l.toUpperCase()).join('\n');
+}
+function analyzeTone(md){
+ const t=prose(md||'');if(t.length<120)return null;const low=t.toLowerCase(),k=t.length/1000;
+ const emo=(t.match(EMOJI_RX)||[]).length/k,exc=(t.match(/!/g)||[]).length/k;
+ const casual=(low.match(/\b(pra|tá|bora|vem|vamos|galera|top|demais|incrível|amig[oa]s?|aumigos?|seu pet|pets?|curt[ae]|descubra|confira|aproveite|a gente)\b/g)||[]).length/k;
+ const formal=(low.match(/\b(prezad[oa]s?|solicita[çc][ãa]o|mediante|conforme|cordialmente|senhor[a]?|institui[çc][ãa]o|excel[êe]ncia|compromisso|solu[çc][õo]es)\b/g)||[]).length/k;
+ const tu=(low.match(/\b(tu|teu|tua|contigo)\b/g)||[]).length,voce=(low.match(/\bvoc[êe]s?\b/g)||[]).length;
+ const pub=[['tutor',/\btutor(a|es)?\b/g],['paciente',/\bpacientes?\b/g],['aluno',/\balun[oa]s?\b/g],['associado',/\bassociad[oa]s?\b/g],['cliente',/\bclientes?\b/g]].map(([n,rx])=>[n,(low.match(rx)||[]).length]).sort((a,b)=>b[1]-a[1])[0];
+ const isFormal=formal>casual*1.2&&formal>0.4;
+ const tom={formal:isFormal,emoji:emo>=0.3,exclam:exc>=1.2,tu:tu>voce&&tu>2,publico:pub&&pub[1]>=2&&pub[0]!=='cliente'?pub[0]:'',pet:/\bpets?\b|tutor/.test(low)};
+ const partes=[isFormal?'Formal e institucional':(casual>1.2?'Descontraído e próximo':'Próximo e objetivo'),tom.emoji?'usa emojis':'sem emojis',tom.exclam?'animado':'',tom.tu?'trata por “tu”':'',tom.publico?`chama o cliente de “${tom.publico}”`:''].filter(Boolean);
+ tom.resumo=partes.join(', ');return tom;
+}
+const favOf=site=>`https://www.google.com/s2/favicons?domain=${encodeURIComponent(site)}&sz=128`;
+async function lookupSite(site){
+ const url='https://'+site;
+ if(cfg.key){
+  try{
+   const c=await ai();
+   const r=await c.messages.create({model:'claude-sonnet-5-5',max_tokens:1400,tools:[{type:'web_fetch_20260209',name:'web_fetch',max_uses:2},{type:'web_search_20260209',name:'web_search',max_uses:2}],
+    messages:[{role:'user',content:`Acesse o site ${url} (se não abrir, pesquise pelo domínio). Analise o que a empresa faz e COMO ela se comunica com os clientes. Responda SOMENTE com um JSON, sem texto antes ou depois: {"encontrada": true|false, "nome": "nome curto da empresa", "descricao": "uma frase em português: o que a empresa faz, setor e, se souber, porte/onde atua", "tom": {"resumo": "tom de voz em poucas palavras, ex.: descontraído e próximo, usa emojis", "formal": true|false, "emoji": true|false, "exclam": true|false, "tu": true|false, "publico": "como chamam o cliente, ex.: tutor, paciente, aluno, ou vazio", "pet": true|false, "expressoes": ["até 4 expressões típicas da marca"]}}.`}]});
+   const txt=r.content.filter(b=>b.type==='text').map(b=>b.text).join('');
+   const j=JSON.parse((txt.match(/\{[\s\S]*\}/)||[])[0]||'{}');
+   if(j.encontrada&&j.descricao)return {nome:j.nome||titleCase(site),desc:j.descricao,fonte:'site e pesquisa na web',tom:j.tom||null,logo:favOf(site)};
+  }catch(e){console.warn('busca IA falhou',e)}
+ }
+ const [meta,page]=await Promise.all([
+  fetch(`https://api.microlink.io/?url=${encodeURIComponent(url)}`,{signal:AbortSignal.timeout(9000)}).then(r=>r.json()).catch(()=>null),
+  fetch(`https://r.jina.ai/${url}`,{signal:AbortSignal.timeout(12000)}).then(r=>r.ok?r.text():'').catch(()=>'')
+ ]);
+ const tom=analyzeTone(page);
+ const d=meta?.status==='success'?meta.data:null;
+ const pTitle=(page.match(/^Title:\s*(.+)$/m)||[])[1]||'';
+ const nome=((d&&(d.publisher||(d.title||'').split(/\s[|\-–—:]\s/)[0]))||pTitle.split(/\s[|\-–—:]\s/)[0]||titleCase(site)).trim().slice(0,40);
+ let desc=((d&&(d.description||d.title))||pTitle||'').trim();if(desc.length>240)desc=desc.slice(0,237)+'…';
+ // logo quadrada (ícone do site): o logo horizontal costuma ser branco ou largo demais
+ const L=d&&d.logo;const logo=(L&&L.url&&L.width&&L.height&&L.width/L.height<=1.4&&L.width>=64&&!/branc|white/i.test(L.url))?L.url:favOf(site);
+ if(desc.length>=15)return {nome,desc,fonte:'site da empresa',tom,logo};
+ return tom?{nome,desc:'',fonte:'manual',tom,logo}:null;
+}
+
+/* ---- extração final: IA (se houver chave) → regras locais ---- */
+const CH_RX=[['whatsapp',/whats|zap\b|wpp|zapzap/i],['instagram',/insta|direct/i],['site',/chat do site|chat online|webchat|pelo site|no site|via site/i],['email',/e-?mail/i],['telefone',/telefon|liga[çc]|ligam|liga pra|0800|call ?center|\bura\b/i]];
+const KNOWN=['Take Blip','Blip','Zenvia','Twilio','Octadesk','Zendesk','Freshdesk','Intercom','Chatwoot','Digisac','Huggy','Kommo','Weni','Movidesk','Salesforce','HubSpot','Pipedrive','RD Station','Dynamics','Agendor','Ploomes','TOTVS','Protheus','SAP','Bling','Omie','Tiny','Senior','Sankhya','Linx','Oracle','VTEX','Shopify','Nuvemshop','Magento','Tray','Asaas','Iugu','Pagar.me','Stripe','Doctoralia','Feegow','Clinicorp','Heflo','Locavia','Excel','Google Sheets','Planilha','ERP','CRM','WMS','TMS','Trello','Notion','Jira'];
+const STOP=new Set(['de','do','da','que','e','o','a','os','as','um','uma','pra','para','com','no','na','nosso','nossa','interno','proprio','próprio','deles','dele','dela','mesmo','tambem','também','gente','cliente']);
+function extractLocal(t){
+ const canais=CH_RX.filter(([,rx])=>rx.test(t)).map(([id])=>id);
+ const sistemas=[];const add=x=>{if(x&&!sistemas.some(y=>y.toLowerCase()===x.toLowerCase()))sistemas.push(x)};
+ const tt=t.replace(/\be\s?r\s?p\b/gi,'ERP').replace(/\bc\s?r\s?m\b/gi,'CRM');
+ for(const k of KNOWN){const rx=new RegExp('(^|[^a-zà-ú])'+k.replace(/[.*+?^${}()|[\]\\]/g,'\\$&').replace(' ','\\s?')+'(?=$|[^a-zà-ú])','i');if(rx.test(tt)){if(k==='Blip'&&sistemas.includes('Take Blip'))continue;add(k==='Excel'||k==='Google Sheets'?'Planilha':k)}}
+ const rx=/(?:sistema|plataforma|software|ferramenta|programa)(?:\s+(?:chamad[oa]|que se chama|do|da|de))?\s+([A-Za-zÀ-ú0-9][\wÀ-ú.-]*(?:\s+[A-ZÀ-Ú0-9][\wÀ-ú.-]*)?)/gi;let m;
+ while((m=rx.exec(tt))){const w=m[1].trim();if(!STOP.has(w.toLowerCase().split(' ')[0])&&w.length>1)add(w.replace(/(^|\s)\S/g,c=>c.toUpperCase()))}
+ let jornada=tt.trim().replace(/\s+/g,' ').replace(/whats ?app|\bzap\b/gi,'WhatsApp').replace(/instagram/gi,'Instagram');
+ for(const k of [...KNOWN,...sistemas])jornada=jornada.replace(new RegExp('(^|[^a-zà-ú])('+k.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+')(?=$|[^a-zà-ú])','gi'),(m0,p1)=>p1+k);
+ jornada=jornada.charAt(0).toUpperCase()+jornada.slice(1);if(jornada&&!/[.!?]$/.test(jornada))jornada+='.';
+ return {jornada,canais,sistemas};
+}
+const EXT_SCHEMA={type:'object',additionalProperties:false,required:['jornada','canais','sistemas'],properties:{jornada:{type:'string'},canais:{type:'array',items:{type:'string',enum:['whatsapp','instagram','site','email','telefone']}},sistemas:{type:'array',items:{type:'string'}}}};
+async function extract(t){
+ if(cfg.key){try{const c=await ai();const r=await c.messages.create({model:cfg.model||'claude-haiku-5-5',max_tokens:800,
+  system:'Você extrai informações de um áudio transcrito (pode ter erros de transcrição) em que um visitante descreve uma jornada do cliente da empresa dele. Português do Brasil.',
+  messages:[{role:'user',content:`Empresa: ${st.nome} (${st.desc})\nTranscrição: """${t}"""\nDevolva: jornada = resumo fiel em 1 a 3 frases, preservando o passo a passo e onde trava; canais = só os citados; sistemas = nomes dos sistemas/plataformas citados, com grafia correta (ex.: "blip" → "Blip", "e r p" → "ERP").`}],
+  output_config:{effort:'low',format:{type:'json_schema',schema:EXT_SCHEMA}}});
+  return JSON.parse(r.content.find(b=>b.type==='text').text)}catch(e){console.warn('extração IA falhou',e)}}
+ return extractLocal(t);
+}
+
+card.addEventListener('click',async e=>{
+ const b=e.target.closest('button');if(!b)return;const act=b.dataset.act;
+ if(b.dataset.ch){const id=b.dataset.ch;st.canais=st.canais.includes(id)?st.canais.filter(x=>x!==id):[...st.canais,id];st.canaisAuto=false;b.classList.toggle('on');return}
+ if(b.dataset.sys){addSys(b.dataset.sys);b.remove();renderTags();return}
+ if(b.dataset.rm){st.sistemas.splice(+b.dataset.rm,1);renderTags();return}
+ if(act==='start'){Object.assign(st,blank());live={site:'',rest:'',jornada:false,canais:[],sistemas:[]};lookupSiteV='';lookupP=null;st.view='talk';render();startRec();return}
+ if(act==='rec'){recOn?stopRec():startRec();return}
+ if(act==='type'){stopRec();const t=$('#typed');t.classList.remove('hidden');t.value=st.transcript;t.focus();return}
+ if(act==='finish')return finish();
+ if(act==='how')return view('how');
+ if(act==='example'){Object.assign(st,structuredClone(EXAMPLE));return view('confirm')}
+ if(act==='co-no'){st.desc='';st.fonte='manual';const j=$('#cj')?.value;if(j)st.jornada=j;return view('confirm')}
+ if(act==='rerec'){card.querySelector('[data-act]');Object.assign(st,blank());live={site:'',rest:'',jornada:false,canais:[],sistemas:[]};lookupSiteV='';lookupP=null;st.view='talk';render();startRec();return}
+ if(act==='go'){
+  st.jornada=($('#cj').value||'').trim();const cd=$('#cdesc');if(cd)st.desc=cd.value.trim();const si=$('#sysIn');if(si&&si.value.trim())addSys(si.value);
+  if(!st.desc)return err('Conte em uma frase o que a empresa faz.');
+  if(st.jornada.length<8)return err('Descreva a jornada.');if(!st.canais.length)return err('Escolha pelo menos um canal.');if(!st.sistemas.length)return err('Adicione pelo menos um sistema.');
+  if(!st.nome)st.nome=st.desc.split(/[ ,.]/)[0];
+  return build();
+ }
+});
+card.addEventListener('input',e=>{if(e.target.id==='typed')onSpeech(e.target.value)});
+card.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.id==='sysIn'){e.preventDefault();addSys(e.target.value);e.target.value='';renderTags()}});
+render();
+
+/* ---------- MOTOR DE CENÁRIO ---------- */
+const RX={
+ msg:/blip|zenvia|take ?blip|twilio|gupshup|octadesk|zendesk|freshdesk|intercom|chatwoot|digisac|huggy|kommo|weni|botmaker|movidesk|whatsapp business|plataforma de atendimento|sz\.chat|leadster/i,
+ crm:/\bcrm\b|salesforce|hubspot|pipedrive|rd station|dynamics|agendor|ploomes|piperun/i,
+ agenda:/agenda|calend|doctoralia|feegow|clinicorp|simples dental|ninsaúde|amplimed/i,
+ fin:/boleto|asaas|iugu|pagar\.?me|stripe|financeiro|cobran|banco|gateway|pix/i,
+ data:/\berp\b|\brp\b|totvs|protheus|sap|bling|omie|tiny|senior|sankhya|linx|oracle|vtex|shopify|nuvemshop|magento|woo|tray|e-?commerce|planilha|excel|sheets|sistema|estoque|wms|tms/i
+};
+const pick=(arr,rx,not=[])=>arr.find(x=>rx.test(x)&&!not.includes(x));
+// Classifica o sistema pelo verbo mais próximo ANTES do nome ("registra no Heflo", "gera o boleto no BMP Digital").
+function verbRole(name,txt){
+ const s=(txt||'').toLowerCase(),i=s.indexOf(name.toLowerCase());if(i<0)return '';
+ const pre=s.slice(Math.max(0,i-40),i),last=rx=>{let m,p=-1;const r=new RegExp(rx,'g');while((m=r.exec(pre)))p=m.index;return p};
+ const r=last('regist|tabul|protocol|chamado|ticket|anota'),d=last('consult|gera|gerar|estoque|preç|preco|contrato|boleto|cadastr|dados|pedido|busca|verifica');
+ return r<0&&d<0?'':r>d?'reg':'dat';
+}
+function roles(sys,canal,txt=''){
+ const reg=x=>verbRole(x,txt)==='reg',dat=x=>verbRole(x,txt)==='dat';
+ const msg=pick(sys,RX.msg)||null;
+ let crm=pick(sys,RX.crm,[msg])||sys.find(x=>x!==msg&&reg(x)&&!dat(x))||null;
+ const agenda=pick(sys,RX.agenda,[msg,crm])||null;
+ const fin=pick(sys,RX.fin,[msg,crm,agenda])||null;
+ const used=[msg,crm,agenda,fin];
+ const generic=x=>/^(erp|rp|crm|planilha|excel|sistema.*|e-?commerce)$/i.test(x.trim());
+ const data=sys.find(x=>!used.includes(x)&&dat(x))||sys.find(x=>!used.includes(x)&&!generic(x)&&!RX.crm.test(x))||pick(sys,RX.data,used)||sys.find(x=>!used.includes(x))||agenda||fin||crm||'sistema interno';
+ if(!crm){const rest=sys.filter(x=>![msg,agenda,fin,data].includes(x));crm=rest[0]||null}
+ const extras=sys.filter(x=>![msg,crm,agenda,fin,data].includes(x));
+ return {msg:msg||CH_NAME[canal],crm,agenda:agenda||data,fin:fin||data,data,hasMsg:!!msg,extras};
+}
+const CH_NAME={whatsapp:'WhatsApp',instagram:'Instagram',site:'Chat do site',email:'E-mail',telefone:'Telefone'};
+function journeyType(t){
+ const s=t.toLowerCase();
+ const score={
+  orcamento:(s.match(/orçament|orcament|cotaç|cotac|receita|preço|preco|proposta|valor/g)||[]).length*2,
+  status:(s.match(/status|pedido|entrega|rastrei|onde est|transport|atraso|prazo/g)||[]).length,
+  agenda:(s.match(/agend|consulta|horário|horario|visita|reserva|marca/g)||[]).length*1.5,
+  cobranca:(s.match(/boleto|cobran|fatura|2ª via|segunda via|pagamento|parcel|inadimpl|negocia/g)||[]).length*1.5,
+  troca:(s.match(/troca|devolu|garantia|reembolso|defeito|assistência|assistencia/g)||[]).length*1.5,
+  lead:(s.match(/lead|qualifica|prospec|vend|comercial|sdr|demonstra/g)||[]).length*1.2
+ };
+ const best=Object.entries(score).sort((a,b)=>b[1]-a[1])[0];
+ return best[1]>0?best[0]:'suporte';
+}
+function sector(t){
+ const s=t.toLowerCase();
+ if(/vet|pet|animal|cão|cao|gato/.test(s))return 'vet';
+ if(/farm|drog|manipul|medic|receita/.test(s))return 'farma';
+ if(/clínic|clinic|médic|medic|odonto|saúde|saude|exame|laborat/.test(s))return 'saude';
+ if(/banco|financ|crédit|credit|seguro|consórcio|consorcio|fintech|baas/.test(s))return 'fin';
+ if(/carro|veícul|veicul|auto|locad|moto|oficina|peça|peca/.test(s))return 'auto';
+ if(/roupa|moda|calçad|calcad|loja|varejo|e-?commerce|ecommerce|bolsa/.test(s))return 'varejo';
+ return 'geral';
+}
+const NAMES=['Mariana','Rafael','Camila','Lucas','Beatriz','Gustavo','Juliana','Pedro','Larissa','Thiago'];
+const ITEMS={
+ vet:[['Dermaflex 16 mg · 30 comprimidos',289.9,'em estoque'],['Ômega Pet 1000 mg · 60 cápsulas',89.9,'em estoque'],['Manipulado: Prednivet 5 mg/ml · 30 ml',64,'pronto em 2 dias úteis']],
+ farma:[['Losartana 50 mg · 30 comprimidos',18.9,'em estoque'],['Vitamina D3 2000 UI · 60 cápsulas',42.5,'em estoque'],['Manipulado: creme dermatológico · 30 g',58,'pronto em 2 dias úteis']],
+ saude:[['Consulta de avaliação',250,'disponível esta semana'],['Exame complementar',180,'disponível'],['Retorno em 30 dias',0,'incluso']],
+ fin:[['Parcela 07/24 · contrato 88214',612.4,'vence 10/12'],['Tarifa de renegociação',0,'isenta'],['Seguro prestamista',18.9,'opcional']],
+ auto:[['Kit pastilha de freio dianteira',289.9,'em estoque'],['Disco de freio (par)',420,'em estoque'],['Mão de obra · 1h30',180,'agenda amanhã']],
+ varejo:[['Tênis Runner 2 · nº 41',349.9,'em estoque'],['Meia esportiva · kit 3 pares',59.9,'em estoque'],['Mochila Urbana 20 L',229,'chega em 3 dias']],
+ geral:[['Item principal do pedido',480,'disponível'],['Item complementar',120,'disponível'],['Serviço de instalação',150,'agenda esta semana']]
+};
+const now=()=>new Date().toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit'});
+function table(items,extra=[]){
+ const tot=items.reduce((a,i)=>a+i[1],0)+extra.reduce((a,i)=>a+i[1],0);
+ return {tot,html:`<table>${items.map(i=>`<tr><td>${esc(i[0])}<br><span class="s">${esc(i[2])}</span></td><td>${i[1]?brl(i[1]):'—'}</td></tr>`).join('')}${extra.map(i=>`<tr><td>${esc(i[0])}</td><td>${brl(i[1])}</td></tr>`).join('')}<tr class="tot"><td>Total</td><td>${brl(tot)}</td></tr></table>`};
+}
+function receitaAtt(sec){
+ const meds=ITEMS[sec==='vet'?'vet':'farma'];
+ return `<div class="att"><div class="paper"><b>Receituário ${sec==='vet'?'veterinário':''}</b><br>${sec==='vet'?'Paciente: Thor (cão, 18 kg)':'Paciente: —'}<br>${meds.map(m=>'• '+esc(m[0].replace('Manipulado: ',''))).join('<br>')}<br><i>Dr(a). Exemplo · CRM${sec==='vet'?'V':''} 00000</i></div></div>`;
+}
+function scenario(d){
+ const canal=d.canais[0],R=roles(d.sistemas,canal,d.jornada),type=journeyType(d.jornada+' '+d.empresa),sec=sector(d.empresa+' '+d.jornada);
+ const nome=NAMES[Math.floor(Math.random()*NAMES.length)],emp=esc(d.empresaNome),items=ITEMS[sec];
+ const pedido=String(40000+Math.floor(Math.random()*9000));
+ const E=(sys,acao,res,kind)=>({sys,acao,res,kind});
+ const msgIn=E(R.msg,R.hasMsg?`Recebeu a mensagem do ${CH_NAME[canal]}`:'Mensagem recebida',`cliente ${nome} identificado pelo ${canal==='email'?'e-mail':'telefone'}`);
+ const S={nome,canal,R,type,sec,steps:[],emp};
+ const add=(chip,cliente,eventos,agente,o={})=>S.steps.push({chip,cliente,eventos,agente,kw:o.kw,att:o.att});
+ if(type==='orcamento'){
+  const isRx=sec==='vet'||sec==='farma'||/receita/i.test(d.jornada);
+  S.greet=`Oi, ${nome}! Aqui é da ${emp} 👋 ${isRx?'Me manda a foto da receita que eu monto seu orçamento agora.':'Me conta o que você precisa que eu monto seu orçamento agora.'}`;
+  const t=table(items);
+  add(isRx?'📎 Enviar foto da receita':'Quero um orçamento desses 3 itens',isRx?'Segue a receita 🙏':'Quero orçamento de: '+items.map(i=>i[0].split(' ·')[0]).join(', '),
+   [msgIn,E('IA',isRx?`Leu a receita: ${items.length} itens identificados`:'Entendeu o pedido: 3 itens',isRx?'nomes, dosagens e quantidades':'quantidades confirmadas','ia'),E(R.data,'Consultou preço e estoque',`${items.filter(i=>/estoque/.test(i[2])).length} em estoque · 1 com prazo`)],
+   `Pronto, ${nome}! Seu orçamento:${t.html}Quer receber em casa ou retirar na loja?`,{kw:/receita|orçament|orcament|preço|preco|quanto|cota/i,att:isRx?receitaAtt(sec):''});
+  add('Quero receber em casa','Quero receber em casa',
+   [E(R.data,'Calculou frete pelo CEP do cadastro','R$ 12,90 · entrega amanhã')],
+   `Entrega amanhã até 18h no endereço do seu cadastro, frete de ${brl(12.9)}. Total: <b>${brl(t.tot+12.9)}</b>. Posso gerar o link de pagamento?`,{kw:/entreg|casa|receber|frete|retir|loja/i});
+  add('Pode gerar o link','Pode gerar',
+   [E(R.data,`Criou o pedido nº ${pedido}`,'itens reservados no estoque'),...(R.crm?[E(R.crm,'Registrou o atendimento no histórico do cliente','orçamento convertido')]:[]),E(R.msg,'Enviou link de pagamento','Pix ou cartão')],
+   `Feito! Pedido <b>nº ${pedido}</b> criado ✅<br>Pagamento: <u>pagar.exemplo/${pedido}</u><br>${items.some(i=>/dias/.test(i[2]))?'O manipulado fica pronto em 2 dias úteis e eu te aviso por aqui. ':''}Qualquer coisa, é só chamar.`,{kw:/pode|gera|link|pagar|pix|cart|fech|sim/i});
+ }else if(type==='status'){
+  S.greet=`Oi, ${nome}! Aqui é da ${emp}. Em que posso te ajudar hoje?`;
+  add('Onde está o meu pedido?','Oi, onde está o meu pedido?',[msgIn,E(R.data,`Localizou o pedido nº ${pedido} pelo ${canal==='email'?'e-mail':'telefone'}`,'em transporte · previsão amanhã')],
+   `Achei aqui, ${nome}! Seu pedido <b>nº ${pedido}</b> saiu ontem e está em transporte 🚚<br>Previsão de entrega: <b>amanhã, até 18h</b>.`,{kw:/onde|pedido|status|cheg|entreg|rastre/i});
+  add('Consigo mudar o endereço?','Consigo mudar o endereço de entrega?',[E(R.data,'Verificou a regra de alteração','permitido até a saída para entrega'),E(R.data,'Abriu alteração de endereço','aguardando o novo endereço')],
+   `Consegue sim, porque ele ainda não saiu para a rota final. Me manda o novo endereço com número e CEP.`,{kw:/endere|mudar|alter|trocar/i});
+  add('Rua das Flores, 120 · 01310-000','Rua das Flores, 120 · CEP 01310-000',[E(R.data,'Atualizou o endereço do pedido','sem custo adicional'),...(R.crm?[E(R.crm,'Registrou a alteração no histórico','')]:[]),E(R.msg,'Agendou aviso de saída para entrega','')],
+   `Endereço atualizado ✅ A previsão continua amanhã até 18h, e eu te aviso aqui quando o pedido sair para entrega.`,{kw:/rua|av|cep|\d{5}/i});
+ }else if(type==='agenda'){
+  S.greet=`Oi, ${nome}! Aqui é da ${emp}. Quer agendar um horário?`;
+  add('Quero agendar um horário','Quero agendar um horário',[msgIn,E(R.agenda,'Consultou horários livres','3 opções nos próximos 2 dias')],
+   `Claro! Tenho estes horários:<br>• <b>quinta, 10h</b><br>• <b>quinta, 15h30</b><br>• <b>sexta, 9h</b><br>Qual fica melhor?`,{kw:/agend|marcar|horári|horari|consulta|visita/i});
+  add('Quinta às 10h','Quinta às 10h',[E(R.agenda,'Reservou quinta, 10h',`protocolo ${pedido}`),...(R.crm?[E(R.crm,'Registrou o agendamento no cadastro','')]:[]),E(R.msg,'Programou lembrete 24h antes','')],
+   `Agendado ✅ <b>Quinta, 10h</b>. Te mando um lembrete na véspera. Se precisar remarcar, é só me chamar por aqui.`,{kw:/quinta|sexta|10|15|9h|pode ser|melhor/i});
+  add('Preciso levar alguma coisa?','Preciso levar alguma coisa?',[E(R.data,'Consultou as orientações do atendimento','documento com foto e chegada 10 min antes')],
+   `Só um documento com foto, e o ideal é chegar uns 10 minutinhos antes. Até quinta! 😊`,{kw:/levar|precis|document|orienta/i});
+ }else if(type==='cobranca'){
+  const it=ITEMS.fin[0];
+  S.greet=`Oi, ${nome}! Aqui é da ${emp}. Como posso ajudar?`;
+  add('Preciso da 2ª via do boleto','Preciso da segunda via do boleto',[msgIn,E(R.data,'Localizou o contrato pelo CPF do cadastro','1 parcela em aberto'),E(R.fin,'Gerou boleto atualizado',`${brl(it[1])} · ${it[2]}`)],
+   `Aqui está, ${nome}! Parcela 07/24 de <b>${brl(it[1])}</b>, vencimento 10/12.<br>Código para pagamento:<br><span class="s">34191.79001 01043.510047 91020.150008 1 9876000061240</span><br>Também posso mandar em PDF.`,{kw:/boleto|via|fatura|pagar|cobran/i});
+  add('Dá para parcelar?','Dá para parcelar?',[E(R.data,'Consultou a política de negociação','até 3x sem juros para esse perfil')],
+   `Dá sim! Para você, consigo em até <b>3x sem juros</b>: 2x de ${brl(it[1]/2)} ou 3x de ${brl(it[1]/3)}. Qual prefere?`,{kw:/parcel|negoci|dividir|vezes/i});
+  add('Quero em 2x','Quero em 2x',[E(R.fin,'Gerou o acordo e os 2 boletos',`protocolo ${pedido}`),...(R.crm?[E(R.crm,'Registrou o acordo no histórico','')]:[]),E(R.msg,'Programou lembrete de vencimento','')],
+   `Acordo feito ✅ Protocolo <b>${pedido}</b>. Os 2 boletos estão a caminho e eu te lembro antes de cada vencimento.`,{kw:/2x|3x|duas|três|tres|quero/i});
+ }else if(type==='troca'){
+  S.greet=`Oi, ${nome}! Aqui é da ${emp}. Como posso ajudar?`;
+  add('Quero trocar um produto','Quero trocar um produto',[msgIn,E(R.data,`Localizou o pedido nº ${pedido}`,'entregue há 5 dias'),E(R.data,'Verificou a política de troca','dentro do prazo de 30 dias')],
+   `Claro! Encontrei seu pedido <b>nº ${pedido}</b>, entregue há 5 dias, ainda dentro do prazo de troca. Qual é o motivo?`,{kw:/troc|devol|garant|defeit/i});
+  add('Veio no tamanho errado','Veio no tamanho errado',[E(R.data,'Gerou a autorização de troca',`protocolo ${pedido}-T`),E(R.msg,'Enviou a etiqueta de postagem','válida por 7 dias')],
+   `Resolvido! Te mandei a etiqueta de postagem (vale 7 dias). Assim que o produto chegar, envio o novo tamanho sem custo. Qual tamanho você quer?`,{kw:/tamanh|errad|defeit|motivo|quebr/i});
+  add('Quero o 42','Quero o 42',[E(R.data,'Reservou o novo tamanho no estoque','42 · disponível'),...(R.crm?[E(R.crm,'Registrou a troca no histórico','')]:[])],
+   `Reservado o <b>42</b> pra você ✅ Te aviso aqui assim que ele sair para entrega.`,{kw:/\d{2}|tamanho|quero/i});
+ }else if(type==='lead'){
+  S.greet=`Oi, ${nome}! Que bom ter você por aqui 👋 Aqui é da ${emp}. Me conta: o que te trouxe até aqui?`;
+  add('Quero conhecer as soluções','Quero conhecer as soluções de vocês',[msgIn,E(R.crm||R.data,`Criou o lead · origem ${CH_NAME[canal]}`,'')],
+   `Vai ser um prazer! Pra te indicar o caminho certo: qual é o tamanho da sua empresa e o que você quer resolver primeiro?`,{kw:/conhec|saber|solu|produto|interess|preço|preco/i});
+  add('Somos 80 pessoas e queremos começar no mês que vem','Somos 80 pessoas e queremos começar no mês que vem',[E(R.crm||R.data,'Qualificou o lead','perfil aderente · prioridade alta'),E(R.agenda,'Consultou a agenda do consultor','2 horários livres')],
+   `Perfeito, é bem o perfil que atendemos. Posso marcar uma conversa com um consultor: <b>amanhã às 15h</b> ou <b>quinta às 10h</b>?`,{kw:/pessoas|funcion|tamanho|mês|mes|começ|comec/i});
+  add('Amanhã às 15h','Amanhã às 15h',[E(R.agenda,'Agendou a reunião com o consultor','amanhã, 15h'),E(R.msg,'Enviou o convite e o resumo da conversa ao consultor','')],
+   `Marcado ✅ Amanhã às 15h. O consultor já recebe o resumo do que você me contou, pra conversa render desde o primeiro minuto.`,{kw:/amanh|quinta|15|10|pode/i});
+ }else{
+  S.greet=`Oi, ${nome}! Aqui é da ${emp}. Como posso te ajudar?`;
+  add('Tenho uma dúvida sobre o meu atendimento','Oi, tenho uma dúvida sobre a minha solicitação',[msgIn,E(R.data,'Consultou o histórico do cliente','1 solicitação aberta')],
+   `Encontrei aqui, ${nome}: você tem uma solicitação aberta, protocolo <b>${pedido}</b>, em análise desde ontem. O que você quer saber sobre ela?`,{kw:/dúvida|duvida|solicita|protocolo|ajuda/i});
+  add('Consegue resolver agora?','Consegue resolver agora?',[E(R.data,'Executou a etapa pendente no sistema','concluída'),...(R.crm?[E(R.crm,'Registrou a resolução no histórico','')]:[])],
+   `Consigo! Acabei de concluir a etapa que faltava ✅ Sua solicitação foi resolvida e o comprovante está no seu e-mail.`,{kw:/resolv|agora|consegue|pode/i});
+ }
+ const T=d.tom;
+ if(T){
+  const fx=h=>{let x=h;
+   if(!T.emoji)x=x.replace(/([^.!?\s])\s*[\u{1F300}-\u{1FAFF}\u{2600}-\u{27BF}]+\s*(?=[A-ZÀ-Ú])/gu,'$1. ').replace(EMOJI_RX,'').replace(/\s+(<br>|$)/g,'$1').replace(/\s{2,}/g,' ');
+   if(T.formal)x=x.replace(/\bOi,/g,'Olá,').replace(/\bOi!/g,'Olá!').replace(/\bpra\b/g,'para').replace(/\bPra\b/g,'Para').replace(/Imagina,/g,'Por nada,').replace(/\bTe aviso\b/g,'Aviso você').replace(/\bte aviso\b/g,'aviso você').replace(/\bte mando\b/g,'envio').replace(/\bTe mando\b/g,'Envio').replace(/\bConsegue sim\b/g,'É possível, sim');
+   if(T.tu)x=x.replace(/\bvocê\b/g,'tu').replace(/\bVocê\b/g,'Tu');
+   if(T.publico==='tutor')x=x.replace(/\bseu pedido\b/g,'o pedido do seu pet');
+   return x};
+  if(T.pet&&!T.formal)S.greet=S.greet.replace(/(Oi|Olá), ([^!]+)!/,'$1, $2! Como está o seu pet?');
+  S.greet=fx(S.greet);S.steps.forEach(x=>{x.agente=fx(x.agente)});S._fx=fx;
+ }
+ if(R.extras.length&&S.steps[0])S.steps[0].eventos.splice(-1,0,...R.extras.map(x=>E(x,`Cruzou a informação com o ${x}`,'dados conferidos')));
+ S.closing=[`Imagina, ${nome}! Qualquer coisa, é só chamar por aqui. 😊`,`Por nada! A ${emp} agradece o contato.`,`Disponha, ${nome}! Fico à disposição.`];
+ if(S._fx)S.closing=S.closing.map(S._fx);
+ const sysList=[...new Set([R.hasMsg?R.msg:null,R.data,...R.extras,R.crm,R.agenda,R.fin].filter(Boolean))];
+ S.before=[`Cliente chama no ${CH_NAME[canal]}`,R.hasMsg?`Atendente recebe no ${R.msg} e espera a vez`:'Atendente recebe e espera a vez',`Consulta manual no ${[R.data,...R.extras].join(' e no ')}`,...(R.crm&&R.crm!==R.data?[`Registra no ${R.crm}`]:[]),'Monta a resposta e devolve','Leva de minutos a horas, dependendo da fila'];
+ S.after=[`Cliente chama no ${CH_NAME[canal]}, a qualquer hora`,`Agente entende o pedido e consulta ${sysList.filter(x=>x!==R.msg).join(', ')||R.data} em segundos`,'Responde e executa a ação (pedido, reserva, boleto…)','Registra tudo sozinho','Humano só nas exceções, já com o resumo pronto'];
+ return S;
+}
+
+/* ---------- MODO IA (opcional) ---------- */
+let client=null;
+async function ai(){
+ if(!cfg.key)return null;
+ if(!client){const {default:Anthropic}=await import('https://cdn.jsdelivr.net/npm/@anthropic-ai/sdk@1.14.0/+esm');client=new Anthropic({apiKey:cfg.key,dangerouslyAllowBrowser:true})}
+ return client;
+}
+const EVT={type:'object',additionalProperties:false,required:['sistema','acao','resultado'],properties:{sistema:{type:'string'},acao:{type:'string'},resultado:{type:'string'}}};
+const SCEN_SCHEMA={type:'object',additionalProperties:false,required:['cliente','saudacao','passos','hoje','depois'],properties:{
+ cliente:{type:'string'},saudacao:{type:'string'},
+ passos:{type:'array',items:{type:'object',additionalProperties:false,required:['sugestao','mensagem_cliente','eventos','resposta_agente'],properties:{sugestao:{type:'string'},mensagem_cliente:{type:'string'},eventos:{type:'array',items:EVT},resposta_agente:{type:'string'}}}},
+ hoje:{type:'array',items:{type:'string'}},depois:{type:'array',items:{type:'string'}}}};
+const TURN_SCHEMA={type:'object',additionalProperties:false,required:['resposta','eventos','transferir_humano'],properties:{resposta:{type:'string'},eventos:{type:'array',items:EVT},transferir_humano:{type:'boolean'}}};
+function sysPrompt(d){return `Você gera simulações de agentes de IA de atendimento para o estande da Persint no Demo Day. A Persint constrói agentes integrados aos sistemas e às regras de cada empresa.
+Empresa: ${d.empresa}
+Jornada que o visitante quer melhorar (relato dele): ${d.jornada}
+Canal da simulação: ${CH_NAME[d.canais[0]]} (outros canais: ${d.canais.map(c=>CH_NAME[c]).join(', ')})
+Sistemas que a jornada atravessa: ${d.sistemas.join(', ')}
+Tom de voz da marca (tirado do site): ${d.tom?.resumo||'cordial e objetivo'}${d.tom?.publico?'; chama o cliente de '+d.tom.publico:''}${d.tom?.expressoes?.length?'; expressões típicas: '+d.tom.expressoes.join(', '):''}. O agente DEVE falar nesse tom${d.tom&&!d.tom.emoji?', sem emojis':''}.
+Regras: português do Brasil, mensagens curtas como num chat. Use SOMENTE os sistemas informados nos eventos (campo "sistema"), além de "IA" para leitura/interpretação. Dados são fictícios mas plausíveis para o setor. Nunca invente que já existe integração real; é uma simulação. Não use a palavra "piloto". Nunca se apresente como "assistente virtual", robô ou IA; fale como a própria empresa (ex.: "Aqui é da Empresa"). Respostas do agente podem usar <b>, <br> e <table><tr><td> simples.`}
+async function aiScenario(d){
+ const c=await ai();if(!c)return null;
+ const r=await c.messages.create({model:cfg.model||'claude-haiku-5-5',max_tokens:3000,system:sysPrompt(d),
+  messages:[{role:'user',content:'Gere o cenário: o nome de um cliente fictício dessa empresa, a saudação proativa do agente e 3 passos de conversa em que o cliente avança na jornada e o agente resolve consultando/atuando nos sistemas informados (2 a 3 eventos por passo, com resultados concretos). Inclua também a jornada de hoje (4 a 6 etapas manuais, citando os sistemas) e com o agente (4 a 5 etapas).'}],
+  output_config:{effort:'low',format:{type:'json_schema',schema:SCEN_SCHEMA}}});
+ const j=JSON.parse(r.content.find(b=>b.type==='text').text);
+ return {nome:j.cliente,canal:d.canais[0],greet:j.saudacao,emp:d.empresaNome,ai:true,
+  steps:j.passos.map(p=>({chip:p.sugestao,cliente:p.mensagem_cliente,eventos:p.eventos.map(e=>({sys:e.sistema,acao:e.acao,res:e.resultado,kind:/^ia$/i.test(e.sistema)?'ia':''})),agente:p.resposta_agente})),
+  before:j.hoje,after:j.depois,closing:[`Imagina! Qualquer coisa, é só chamar. 😊`]};
+}
+async function aiTurn(d,text){
+ const c=await ai();if(!c)return null;
+ const r=await c.messages.create({model:cfg.model||'claude-haiku-5-5',max_tokens:1200,system:sysPrompt(d)+`\nVocê agora É o agente da empresa, atendendo o cliente ${S.nome}. Resolva de verdade usando os sistemas (eventos). Transfira para humano só se o cliente pedir ou se for algo fora da jornada.`,
+  messages:[...history.map(h=>({role:h.r==='c'?'user':'assistant',content:h.t})),{role:'user',content:text}],
+  output_config:{effort:'low',format:{type:'json_schema',schema:TURN_SCHEMA}}});
+ return JSON.parse(r.content.find(b=>b.type==='text').text);
+}
+
+
+/* ---------- logos de sistemas e canais ---------- */
+const SI='https://cdn.jsdelivr.net/npm/simple-icons@13.21.0/icons/';
+const SLUG={whatsapp:'whatsapp',instagram:'instagram',gmail:'gmail',googleagenda:'googlecalendar',googlecalendar:'googlecalendar',agenda:'googlecalendar',salesforce:'salesforce',hubspot:'hubspot',sap:'sap',zendesk:'zendesk',intercom:'intercom',shopify:'shopify',stripe:'stripe',googlesheets:'googlesheets',planilha:'googlesheets',excel:'googlesheets',notion:'notion',jira:'jira',trello:'trello',vtex:'vtex',magento:'magento',woocommerce:'woocommerce',oracle:'oracle',twilio:'twilio',mercadopago:'mercadopago',pix:'pix',telegram:'telegram',messenger:'messenger'};
+const DOMAIN={blip:'blip.ai',takeblip:'blip.ai',totvs:'totvs.com',protheus:'totvs.com',bling:'bling.com.br',omie:'omie.com.br',tiny:'tiny.com.br',nuvemshop:'nuvemshop.com.br',rdstation:'rdstation.com',pipedrive:'pipedrive.com',zenvia:'zenvia.com',octadesk:'octadesk.com',movidesk:'movidesk.com',kommo:'kommo.com',asaas:'asaas.com',iugu:'iugu.com',pagarme:'pagar.me',doctoralia:'doctoralia.com.br',feegow:'feegow.com',clinicorp:'clinicorp.com',heflo:'heflo.com',senior:'senior.com.br',sankhya:'sankhya.com.br',linx:'linx.com.br',digisac:'digisac.co',huggy:'huggy.io',weni:'weni.ai',chatwoot:'chatwoot.com',freshdesk:'freshworks.com',ploomes:'ploomes.com',agendor:'agendor.com.br',tray:'tray.com.br',dynamics:'microsoft.com',movidesk2:'movidesk.com',locavia:'locavia.com.br',pharmup:'pharmup.com.br'};
+const GLYPH={
+ erp:'<path d="M4 7l8-4 8 4-8 4-8-4z"/><path d="M4 12l8 4 8-4M4 17l8 4 8-4"/>',
+ crm:'<circle cx="9" cy="8" r="3.2"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6"/><path d="M16 4.5a3.2 3.2 0 0 1 0 6.3M18 14.3c1.8.8 3 2.6 3 4.7"/>',
+ email:'<rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="m4 7 8 6 8-6"/>',
+ telefone:'<path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/>',
+ site:'<rect x="3" y="4" width="18" height="16" rx="2.5"/><path d="M3 9h18"/><path d="M8 14h8M8 17h5"/>',
+ sys:'<rect x="4" y="4" width="16" height="16" rx="3"/><path d="M9 9h6v6H9z"/>'
+};
+const key=n=>(n||'').toLowerCase().normalize('NFD').replace(/[^a-z0-9]/g,'');
+function glyph(g){return `<svg class="lg glyph" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${GLYPH[g]}</svg>`}
+function logo(name){
+ const k=key(name);
+ const slug=SLUG[k]||Object.keys(SLUG).find(x=>x.length>3&&k.includes(x))&&SLUG[Object.keys(SLUG).find(x=>x.length>3&&k.includes(x))];
+ if(slug)return `<img class="lg" src="${SI}${slug}.svg" alt="" loading="lazy" onerror="this.outerHTML='${esc(name.slice(0,2).toUpperCase())}'">`;
+ const dk=DOMAIN[k]?k:Object.keys(DOMAIN).find(x=>x.length>3&&k.includes(x));
+ if(dk)return `<img class="lg fav" src="https://www.google.com/s2/favicons?domain=${DOMAIN[dk]}&sz=64" alt="" loading="lazy" onerror="this.outerHTML='${esc(name.slice(0,2).toUpperCase())}'">`;
+ if(/^(e-?mail|email)$/.test(k))return glyph('email');
+ if(/telefone|ligacao|0800/.test(k))return glyph('telefone');
+ if(/chatdosite|site|webchat/.test(k))return glyph('site');
+ if(/erp/.test(k))return glyph('erp');
+ if(/crm/.test(k))return glyph('crm');
+ if(/agenda|calend/.test(k))return `<img class="lg" src="${SI}googlecalendar.svg" alt="">`;
+ return glyph('sys');
+}
+/* ---------- SIMULAÇÃO ---------- */
+let S=null,D=null,history=[],done=new Set(),evN=0,tAgent=0,sysUsed=new Set(),hum=0,busy=false,closeIdx=0;
+async function build(){
+ D=structuredClone(st);D.sistemas=D.sistemas.map(prettySys);D.empresa=`${st.nome}. ${st.desc}`;D.empresaNome=st.nome.slice(0,40)||'sua empresa';
+ $('#intake').classList.add('hidden');$('#loading').classList.remove('hidden');window.scrollTo(0,0);
+ const L=['Lendo a sua jornada',`Conectando ao ${CH_NAME[D.canais[0]]}`,...D.sistemas.slice(0,3).map(s=>`Simulando a integração com ${s}`),'Aplicando as regras da sua empresa','Criando um cliente para testar'];
+ $('#lsteps').innerHTML=L.map(x=>`<li>${esc(x)}</li>`).join('');
+ const lis=$$('#lsteps li');
+ const aiP=cfg.key?aiScenario(D).catch(e=>{console.warn('IA indisponível, usando motor local',e);return null}):Promise.resolve(null);
+ for(let i=0;i<lis.length;i++){lis[i].classList.add('on');await sleep(520);lis[i].classList.add('ok')}
+ S=(await aiP)||scenario(D);
+ startSim();
+}
+const prettySys=x=>x.trim().split(/\s+/).map(w=>/^(erp|crm|wms|tms|sap|ia|api|bmp)$/i.test(w)?w.toUpperCase():w.charAt(0).toUpperCase()+w.slice(1)).join(' ');
+function nodeId(n){return 'n-'+n.toLowerCase().normalize('NFD').replace(/[^a-z0-9]/g,'')}
+function buildRail(){
+ const sys=[];const add=x=>{if(x&&!/^ia$/i.test(x)&&!sys.includes(x))sys.push(x)};
+ S.steps.forEach(st0=>st0.eventos.forEach(e=>add(e.sys)));D.sistemas.forEach(add);
+ const ch=CH_NAME[S.canal];const left=sys.filter(x=>x===ch||x===(S.R&&S.R.msg));const right=sys.filter(x=>!left.includes(x));
+ const nd=(n,cls='')=>`<div class="nd ${cls}" id="${nodeId(n)}"><span class="dot">${logo(n)}</span><small>${esc(n)}</small></div>`;
+ const parts=[nd(ch,'ch')];left.filter(x=>x!==ch).forEach(x=>parts.push(nd(x)));parts.push(`<div class="nd agent ${D.logo?'haslogo':''}" id="n-ia"><span class="dot">${D.logo?`<img class="colog" src="${esc(D.logo)}" alt="" onload="if(this.naturalWidth<=16)this.onerror()" onerror="this.closest('.nd').classList.remove('haslogo');this.outerHTML='${esc(D.empresaNome.slice(0,1).toUpperCase())}'">`:esc(D.empresaNome.slice(0,1).toUpperCase())}</span><small>Agente ${esc(D.empresaNome)}</small></div>`);right.forEach(x=>parts.push(nd(x)));
+ $('#rail').innerHTML=parts.join('<span class="wire"></span>');
+}
+function pulse(name){
+ const el=document.getElementById(/^ia$/i.test(name)?'n-ia':nodeId(name));if(!el)return;
+ el.classList.remove('hit');void el.offsetWidth;el.classList.add('hit','used');setTimeout(()=>el.classList.remove('hit'),900);
+ const w=el.previousElementSibling;if(w&&w.classList.contains('wire')){w.classList.remove('flow');void w.offsetWidth;w.classList.add('flow')}
+}
+function startSim(){
+ history=[];done=new Set();evN=0;tAgent=0;sysUsed=new Set();hum=0;closeIdx=0;
+ $('#loading').classList.add('hidden');$('#sim').classList.remove('hidden');
+ $('#simTitle').innerHTML=(D.logo?`<img class="tlogo" src="${esc(D.logo)}" alt="" onload="if(this.naturalWidth<=16)this.remove()" onerror="this.remove()">`:'')+`${esc(D.empresaNome)} <span>+ agente de IA</span>`+(S.ai?'<span class="aion">IA</span>':'');
+ $('#simSub').textContent=`Você é ${S.nome}, cliente da ${D.empresaNome}. Toque numa sugestão ou escreva.`+(D.tom?.resumo?` Tom de voz da marca: ${D.tom.resumo.toLowerCase()}.`:'');
+ $('#chtabs').innerHTML=D.canais.map(c=>`<button data-c="${c}" class="${c===S.canal?'on':''}" role="tab">${logo(CH_NAME[c])}${CH_NAME[c]}</button>`).join('');
+ setChannel(S.canal);
+ $('#av').innerHTML=D.logo?`<img src="${esc(D.logo)}" alt="" onload="if(this.naturalWidth<=16)this.onerror()" onerror="this.parentNode.textContent='${esc(D.empresaNome.slice(0,1).toUpperCase())}'">`:esc(D.empresaNome.slice(0,1).toUpperCase());
+ $('#msgs').innerHTML=`<div class="day">Hoje</div>`;
+ $('#ev').innerHTML=`<li class="idle">Mande a primeira mensagem e veja o agente trabalhar nos seus sistemas.</li>`;
+ buildRail();
+ $('#ctaTxt').textContent=`Construir o agente da ${D.empresaNome}`;
+ $('#fBefore').innerHTML=S.before.map(x=>`<li>${esc(x)}</li>`).join('');
+ $('#fAfter').innerHTML=S.after.map(x=>`<li>${esc(x)}</li>`).join('');
+ const pain=(D.jornada.match(/[^.!?]*(demora|trava|perde|desist|atras|fila|manual|retrabalho|erro|esper)[^.!?]*[.!?]?/i)||[])[0];
+ $('#fPain').classList.toggle('hidden',!pain);if(pain){let t=pain.trim();if(t.length>140){const k=t.search(/demora|trava|perde|desist|atras|fila|manual|retrabalho|erro|esper/i);t='…'+t.slice(Math.max(0,k-50),k+80).trim()+'…'}$('#fPain').textContent='O que trava hoje: '+t}
+ kpis();setM('phone');
+ setTimeout(()=>{agentSay(S.greet);history.push({r:'a',t:S.greet});suggest()},500);
+}
+function setChannel(c){
+ $('#screen').className='screen th-'+c;
+ $('#phName').textContent=c==='email'?`atendimento@${D.empresaNome.toLowerCase().normalize('NFD').replace(/[^a-z0-9]/g,'')||'empresa'}.com.br`:D.empresaNome;
+ $('#phSub').textContent=c==='telefone'?'chamada em andamento · agente de voz':'online · agente de IA';
+ $('#msgIn').placeholder=c==='telefone'?'Fale (digite) como se fosse seu cliente…':'Escreva como se fosse seu cliente…';
+ $$('#chtabs button').forEach(b=>b.classList.toggle('on',b.dataset.c===c));
+}
+$('#chtabs').addEventListener('click',e=>{const b=e.target.closest('button');if(b)setChannel(b.dataset.c)});
+function bubble(cls,html){const m=$('#msgs');const el=document.createElement('div');el.className='b '+cls;el.innerHTML=html+`<span class="tm">${now()}${cls==='c'?' ✓✓':''}</span>`;m.append(el);m.scrollTop=m.scrollHeight;return el}
+function agentSay(html){bubble('a',html)}
+function typing(on){const m=$('#msgs');let t=m.querySelector('.typing');if(on&&!t){t=document.createElement('div');t.className='typing';t.innerHTML='<i></i><i></i><i></i>';m.append(t);m.scrollTop=m.scrollHeight}if(!on&&t)t.remove()}
+function suggest(){
+ const next=S.steps.filter((_,i)=>!done.has(i)).slice(0,1);
+ const extra=done.size===S.steps.length?['Obrigado!']:[];
+ const items=[...next.map(s=>s.chip),...extra,'Quero falar com um atendente'];
+ $('#sugg').innerHTML=`<span class="lbl">Sugestões:</span>`+items.map(x=>`<button type="button">${esc(x)}</button>`).join('');
+}
+$('#sugg').addEventListener('click',e=>{const b=e.target.closest('button');if(b)send(b.textContent)});
+$('#bar').addEventListener('submit',e=>{e.preventDefault();const v=$('#msgIn').value.trim();if(v){$('#msgIn').value='';send(v)}});
+function logEvents(evs){
+ const list=$('#ev');list.querySelector('.idle')?.remove();
+ return evs.reduce((p,e)=>p.then(async()=>{
+  await sleep(420);const dt=(0.4+Math.random()*1.1);tAgent+=dt;evN++;if(e.kind!=='ia'&&e.kind!=='hum')sysUsed.add(e.sys);
+  pulse(e.kind==='ia'?'IA':e.sys);
+  const li=document.createElement('li');li.innerHTML=`<span class="tg">${esc(e.kind==='hum'?'Humano':e.sys)}</span><span>${esc(e.acao)}${e.res?`<span class="res">${esc(e.res)}</span>`:''}</span><span class="t">${dt.toFixed(1).replace('.',',')}s</span>`;
+  list.prepend(li);while(list.children.length>5)list.lastElementChild.remove();kpis();
+ }),Promise.resolve());
+}
+function kpis(){$('#kTime').textContent=tAgent.toFixed(1).replace('.',',')+'s';$('#kSys').textContent=sysUsed.size;$('#kHum').textContent=hum;$('#evCount').textContent=evN?evN+(evN===1?' ação':' ações'):'esperando o cliente'}
+async function send(text){
+ if(busy)return;busy=true;$('#sugg').innerHTML='';
+ const step=S.steps.findIndex((s,i)=>!done.has(i)&&s.chip===text);
+ const st0=step>=0?S.steps[step]:null;
+ bubble('c',(st0?.att||'')+esc(st0?st0.cliente:text));history.push({r:'c',t:st0?st0.cliente:text});
+ await sleep(350);typing(true);
+ try{
+  if(!st0&&/\batendente\b|\bhumano\b|falar com (algu[eé]m|uma pessoa)|pessoa de verdade/i.test(text)){
+   await logEvents([{sys:S.R?.msg||'Atendimento',acao:'Transferiu para um atendente humano',res:'com o resumo completo da conversa',kind:'hum'}]);hum=1;kpis();typing(false);
+   agentSay(`Claro! Já estou passando você para alguém do nosso time. Ele recebe o resumo de tudo que conversamos, então você não precisa repetir nada. 🙂`);
+   const m=$('#msgs'),h=document.createElement('div');h.className='handoff';h.textContent='Atendente humano recebeu a conversa com o resumo pronto';m.append(h);m.scrollTop=m.scrollHeight;
+  }else if(st0){
+   done.add(step);await logEvents(st0.eventos);await sleep(250);typing(false);agentSay(st0.agente);history.push({r:'a',t:st0.agente});
+  }else{
+   const kwStep=S.steps.findIndex((s,i)=>!done.has(i)&&s.kw&&s.kw.test(text));
+   let aiR=null;if(cfg.key){try{aiR=await aiTurn(D,text)}catch(e){console.warn(e)}}
+   if(aiR){
+    await logEvents(aiR.eventos.map(e=>({sys:e.sistema,acao:e.acao,res:e.resultado,kind:/^ia$/i.test(e.sistema)?'ia':''})));
+    if(aiR.transferir_humano){hum=1;kpis()}
+    typing(false);agentSay(aiR.resposta);history.push({r:'a',t:aiR.resposta});
+   }else if(kwStep>=0){
+    const s=S.steps[kwStep];done.add(kwStep);await logEvents(s.eventos);typing(false);agentSay(s.agente);history.push({r:'a',t:s.agente});
+   }else if(/obrigad|valeu|brigad|perfeito|ótimo|otimo|show|top|beleza|ok\b/i.test(text)){
+    typing(false);await sleep(300);agentSay(S.closing[closeIdx++%S.closing.length]);
+   }else{
+    const nx=S.steps.find((_,i)=>!done.has(i));
+    const faq=[
+     [/hor[aá]rio|abre|abrem|fecha|domingo|s[aá]bado|feriado/i,`Por aqui eu atendo 24h, todos os dias 😊 O horário das unidades da ${S.emp} entra no agente real junto com as regras de vocês.`],
+     [/endere[çc]o|onde fica|loja|unidade/i,`Te mando o endereço da unidade mais perto de você. No agente real, eu uso a lista de unidades da ${S.emp}.`],
+     [/pagamento|pix|cart[aã]o|parcel|desconto/i,`Aceitamos Pix e cartão. Condições e descontos seguem a política comercial da ${S.emp}, que entra no agente real.`],
+     [/prazo|demora|quando/i,`Eu consulto o prazo na hora no ${S.R?.data||'sistema'} e te respondo com a data certinha.`]
+    ].find(([rx])=>rx.test(text));
+    await logEvents([{sys:'IA',acao:'Interpretou a mensagem',res:faq?'pergunta frequente identificada':'assunto fora do roteiro desta simulação',kind:'ia'}]);typing(false);
+    const follow=nx?` Quer seguir? Toque em "${nx.chip.replace(/^📎 /,'')}".`:'';
+    agentSay(faq?faq[1]+follow:`Boa pergunta! Nesta simulação eu ainda não tenho essa regra da ${S.emp}. No agente real, ela entra junto com as políticas de vocês, e o que eu não puder resolver vai para o time já com o resumo.${follow}`);
+   }
+  }
+ }finally{typing(false);busy=false;suggest()}
+}
+/* abas mobile */
+function setM(v){$$('#mtabs button').forEach(b=>b.classList.toggle('on',b.dataset.v===v));$$('[data-mview]').forEach(el=>el.classList.toggle('mshow',el.dataset.mview===v))}
+$('#mtabs').addEventListener('click',e=>{const b=e.target.closest('button');if(b)setM(b.dataset.v)});
+/* CTA e reinício */
+$('#ctaTalk').onclick=()=>{const w=(cfg.wa||'').replace(/\D/g,'');const a=$('#waLink');a.classList.toggle('hidden',!w);if(w)a.href=`https://wa.me/${w}?text=${encodeURIComponent('Oi! Vim do Demo Day e simulei um agente para a minha empresa.')}`;$('#mTalk').classList.remove('hidden')};
+$('#openFlow').onclick=()=>$('#mFlow').classList.remove('hidden');
+$('#restart').onclick=()=>{stopRec();Object.assign(st,blank());$('#sim').classList.add('hidden');$('#intake').classList.remove('hidden');render();window.scrollTo(0,0)};
+$$('.modal').forEach(m=>m.addEventListener('click',e=>{if(e.target===m||e.target.closest('[data-close]'))m.classList.add('hidden')}));
+$('#gear').onclick=()=>{$('#cfgKey').value=cfg.key||'';$('#cfgModel').value=cfg.model||'claude-haiku-5-5';$('#cfgWa').value=cfg.wa||'';$('#mCfg').classList.remove('hidden')};
+$('#cfgSave').onclick=()=>{cfg.key=$('#cfgKey').value.trim();cfg.model=$('#cfgModel').value;cfg.wa=$('#cfgWa').value.trim();client=null;saveCfg();$('#mCfg').classList.add('hidden')};
+$('#cfgClear').onclick=()=>{delete cfg.key;client=null;saveCfg();$('#cfgKey').value=''};
+window.__sim={analyzeTone,scenario,journeyType,roles,sector,extractLocal,st,analyze,onSpeech,finish,render};
+if(location.hash==='#demo'){Object.assign(st,structuredClone(EXAMPLE));build()}
+</script>
+</body>
+</html>
