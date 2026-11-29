@@ -323,6 +323,11 @@ textarea:focus,input:focus{border-color:var(--accent);background:#fff}
 .bkgrid{display:grid;grid-template-columns:1fr 1fr;gap:4px 12px;margin-top:6px}
 .lgpd{font-size:12.5px!important;margin:14px 0 4px!important}
 @media (max-width:560px){.slots{grid-template-columns:repeat(3,minmax(0,1fr))}.bkgrid{grid-template-columns:1fr}}
+.pi{font-family:Manrope,"Helvetica Neue",Arial,sans-serif;font-weight:700;line-height:1;color:var(--ink)}
+.colg .pi{font-size:26px;padding-bottom:3px}.colg.big .pi{font-size:32px}
+.tlogo.pi{display:inline-block;width:auto;height:auto;color:var(--ink);font-size:.95em}
+.av .pi{font-size:20px;padding-bottom:2px}
+.rail .nd.agent .dot .pi{color:#fff;font-size:28px;padding-bottom:3px}
 html,body{overflow-x:hidden}
 .hero>*,.grid>*,.side>*,.simhead>*{min-width:0}
 @media (max-width:900px){
@@ -435,7 +440,7 @@ const SYS_SUGG=['Blip','ERP','CRM','Planilha','Salesforce','HubSpot','TOTVS','SA
 const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
 const blank=()=>({view:'how',site:'',nome:'',desc:'',fonte:'',logo:'',tom:null,jornada:'',canais:[],sistemas:[],transcript:'',canaisAuto:false});
 const st=blank();
-const EXAMPLE={site:'persint.ai',logo:'',nome:'Persint',desc:'Constrói agentes de IA que operam a jornada do cliente: vendas, relacionamento e atendimento.',fonte:'exemplo',tom:{formal:false,emoji:false,exclam:false,publico:'',resumo:'Direto e próximo, sem emojis'},jornada:'Qualificação de leads. O lead chega pelo WhatsApp, a equipe responde, faz as perguntas de qualificação, registra tudo no CRM e agenda a reunião no Google Agenda. Quando demora, o lead esfria.',canais:['whatsapp'],sistemas:['CRM','Google Agenda']};
+const EXAMPLE={site:'persint.ai',logo:'persint:pi',nome:'Persint',desc:'Constrói agentes de IA que operam a jornada do cliente: vendas, relacionamento e atendimento.',fonte:'exemplo',tom:{formal:false,emoji:false,exclam:false,publico:'',resumo:'Direto e próximo, sem emojis'},jornada:'Qualificação de leads. O lead chega pelo WhatsApp, a equipe responde, faz as perguntas de qualificação, registra tudo no CRM e agenda a reunião no Google Agenda. Quando demora, o lead esfria.',canais:['whatsapp'],sistemas:['CRM','Google Agenda']};
 const card=$('#card');
 const MIC='<svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg>';
 const PROMPTS={
@@ -533,11 +538,11 @@ function onSpeech(full){
  st.transcript=full;const a=analyze(full);live=a;
  const lv=$('#live');if(lv){lv.textContent=full.length>260?'…'+full.slice(-260):full;}
  if(a.site&&a.site!==lookupSiteV){lookupSiteV=a.site;st.site=a.site;st.nome=titleCase(a.site);st.desc='';st.fonte='';showMini('loading');
-  const mine=a.site;lookupP=lookupSite(a.site).then(r=>{if(mine!==lookupSiteV)return;if(r){st.nome=r.nome;st.desc=r.desc;st.fonte=r.fonte;st.tom=r.tom||null;st.logo=r.logo||favOf(st.site);showMini(r.desc?'ok':'none')}else{st.logo=favOf(st.site);st.fonte='manual';showMini('none')}})}
+  const mine=a.site;lookupP=lookupSite(a.site).then(r=>{if(mine!==lookupSiteV)return;if(r){st.nome=r.nome;st.desc=r.desc;st.fonte=r.fonte;st.tom=r.tom||null;st.logo=/(^|\.)persint\.ai$/.test(st.site)?'persint:pi':(r.logo||favOf(st.site));showMini(r.desc?'ok':'none')}else{st.logo=favOf(st.site);st.fonte='manual';showMini('none')}})}
  syncTalk();
  clearTimeout(silenceT);if(missing()==='done')silenceT=setTimeout(()=>finish(),3200);
 }
-const coLogo=(cls='colg')=>st.logo?`<span class="${cls}"><img src="${esc(st.logo)}" alt="" onload="if(this.naturalWidth<=16)this.onerror()" onerror="this.parentNode.textContent='${esc((st.nome||'?').slice(0,1).toUpperCase())}'"></span>`:`<span class="${cls} ini">${esc((st.nome||'?').slice(0,1).toUpperCase())}</span>`;
+const coLogo=(cls='colg')=>st.logo==='persint:pi'?`<span class="${cls}"><span class="pi" aria-label="Persint">π</span></span>`:st.logo?`<span class="${cls}"><img src="${esc(st.logo)}" alt="" onload="if(this.naturalWidth<=16)this.onerror()" onerror="this.parentNode.textContent='${esc((st.nome||'?').slice(0,1).toUpperCase())}'"></span>`:`<span class="${cls} ini">${esc((st.nome||'?').slice(0,1).toUpperCase())}</span>`;
 function showMini(s){const el=$('#coMini');if(!el)return;el.classList.remove('hidden');el.classList.remove('found');
  el.innerHTML=s==='loading'?`<span class="spin"></span><span>Visitando <b>${esc(st.site)}</b>…</span>`:s==='ok'?`${coLogo()}<span><b>${esc(st.nome)}</b><br>${esc(st.desc.length>120?st.desc.slice(0,117)+'…':st.desc)}</span><span class="okb">✓</span>`:`${coLogo()}<span><b>${esc(st.site)}</b> · confirmamos os detalhes no final</span>`;
  if(s!=='loading'){void el.offsetWidth;el.classList.add('found')}}
@@ -930,7 +935,7 @@ function buildRail(){
  S.steps.forEach(st0=>st0.eventos.forEach(e=>add(e.sys)));D.sistemas.forEach(add);
  const ch=CH_NAME[S.canal];const left=sys.filter(x=>x===ch||x===(S.R&&S.R.msg));const right=sys.filter(x=>!left.includes(x));
  const nd=(n,cls='')=>`<div class="nd ${cls}" id="${nodeId(n)}"><span class="dot">${logo(n)}</span><small>${esc(n)}</small></div>`;
- const parts=[nd(ch,'ch')];left.filter(x=>x!==ch).forEach(x=>parts.push(nd(x)));parts.push(`<div class="nd agent ${D.logo?'haslogo':''}" id="n-ia"><span class="dot">${D.logo?`<img class="colog" src="${esc(D.logo)}" alt="" onload="if(this.naturalWidth<=16)this.onerror()" onerror="this.closest('.nd').classList.remove('haslogo');this.outerHTML='${esc(D.empresaNome.slice(0,1).toUpperCase())}'">`:esc(D.empresaNome.slice(0,1).toUpperCase())}</span><small>Agente ${esc(D.empresaNome)}</small></div>`);right.forEach(x=>parts.push(nd(x)));
+ const parts=[nd(ch,'ch')];left.filter(x=>x!==ch).forEach(x=>parts.push(nd(x)));parts.push(`<div class="nd agent ${D.logo&&D.logo!=='persint:pi'?'haslogo':''}" id="n-ia"><span class="dot">${D.logo==='persint:pi'?'<span class="pi" aria-label="Persint">π</span>':D.logo?`<img class="colog" src="${esc(D.logo)}" alt="" onload="if(this.naturalWidth<=16)this.onerror()" onerror="this.closest('.nd').classList.remove('haslogo');this.outerHTML='${esc(D.empresaNome.slice(0,1).toUpperCase())}'">`:esc(D.empresaNome.slice(0,1).toUpperCase())}</span><small>Agente ${esc(D.empresaNome)}</small></div>`);right.forEach(x=>parts.push(nd(x)));
  $('#rail').innerHTML=parts.join('<span class="wire"></span>');
 }
 function pulse(name){
@@ -942,11 +947,11 @@ function startSim(){
  history=[];done=new Set();evN=0;tAgent=0;sysUsed=new Set();hum=0;closeIdx=0;
  sessao=crypto.randomUUID();if(D.fonte!=='exemplo')sbInsert({...simRow(),tipo:'simulacao'});
  $('#loading').classList.add('hidden');$('#sim').classList.remove('hidden');
- $('#simTitle').innerHTML=(D.logo?`<img class="tlogo" src="${esc(D.logo)}" alt="" onload="if(this.naturalWidth<=16)this.remove()" onerror="this.remove()">`:'')+`${esc(D.empresaNome)} <span>+ agente de IA</span>`+(S.ai?'<span class="aion">IA</span>':'');
+ $('#simTitle').innerHTML=(D.logo==='persint:pi'?'<span class="tlogo pi">π</span>':D.logo?`<img class="tlogo" src="${esc(D.logo)}" alt="" onload="if(this.naturalWidth<=16)this.remove()" onerror="this.remove()">`:'')+`${esc(D.empresaNome)} <span>+ agente de IA</span>`+(S.ai?'<span class="aion">IA</span>':'');
  $('#simSub').textContent=`Você é ${S.nome}, cliente da ${D.empresaNome}. Toque numa sugestão ou escreva.`+(D.tom?.resumo?` Tom de voz da marca: ${D.tom.resumo.toLowerCase()}.`:'');
  $('#chtabs').innerHTML=D.canais.map(c=>`<button data-c="${c}" class="${c===S.canal?'on':''}" role="tab">${logo(CH_NAME[c])}${CH_NAME[c]}</button>`).join('');
  setChannel(S.canal);
- $('#av').innerHTML=D.logo?`<img src="${esc(D.logo)}" alt="" onload="if(this.naturalWidth<=16)this.onerror()" onerror="this.parentNode.textContent='${esc(D.empresaNome.slice(0,1).toUpperCase())}'">`:esc(D.empresaNome.slice(0,1).toUpperCase());
+ $('#av').innerHTML=D.logo==='persint:pi'?'<span class="pi" aria-label="Persint">π</span>':D.logo?`<img src="${esc(D.logo)}" alt="" onload="if(this.naturalWidth<=16)this.onerror()" onerror="this.parentNode.textContent='${esc(D.empresaNome.slice(0,1).toUpperCase())}'">`:esc(D.empresaNome.slice(0,1).toUpperCase());
  $('#msgs').innerHTML=`<div class="day">Hoje</div>`;
  $('#ev').innerHTML=`<li class="idle">Mande a primeira mensagem e veja o agente trabalhar nos seus sistemas.</li>`;
  buildRail();
