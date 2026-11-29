@@ -335,6 +335,15 @@ textarea:focus,input:focus{border-color:var(--accent);background:#fff}
 .dday{margin-top:56px;padding-top:22px;border-top:1px solid var(--line);display:flex;flex-direction:column;align-items:flex-start;gap:12px;color:var(--ink)}
 .dday span{font-size:13px;color:var(--muted);letter-spacing:.02em}
 .linklogo{width:190px;height:auto;color:var(--ink)}
+.form.landing{max-width:1180px}
+.rows{list-style:none;margin:8px 0 36px;padding:0;border-top:1.5px solid var(--ink)}
+.rows li{display:grid;grid-template-columns:90px minmax(0,1fr) minmax(0,1.05fr);align-items:baseline;gap:20px;padding:30px 0;border-bottom:1px solid var(--line)}
+.rows .rn{font-size:14px;color:var(--muted)}
+.rows h3{margin:0;font-family:var(--display);font-weight:500;font-size:clamp(34px,4.4vw,58px);letter-spacing:-.04em;line-height:1}
+.rows p{margin:0 0 10px;color:var(--muted);font-size:clamp(15.5px,1.4vw,18px);line-height:1.5}
+.rows p b{color:var(--ink);font-weight:600}
+.rows small{font-size:14.5px;color:var(--ink)}
+@media (max-width:700px){.rows li{grid-template-columns:44px minmax(0,1fr);gap:6px 12px;padding:22px 0}.rows li>div{grid-column:2}}
 html,body{overflow-x:hidden}
 .hero>*,.grid>*,.side>*,.simhead>*{min-width:0}
 @media (max-width:900px){
@@ -465,10 +474,10 @@ function render(){
   card.classList.add('landing');
   card.innerHTML=`<h1 class="lh">Veja um agente de IA<br><span>atendendo seus clientes</span><br>em 60 segundos.</h1>
   <p class="lsub">Na jornada do seu cliente, no seu canal, com os seus sistemas.</p>
-  <ol class="steps3">
-   <li><div><b>Toque no microfone e fale o site da sua empresa.</b></div></li>
-   <li><div><b>Conte uma jornada específica do seu cliente:</b><ul class="sub"><li>Como ela acontece hoje, passo a passo</li><li><b>O canal</b> que o cliente usa nessa jornada</li><li><b>Os sistemas</b> que a sua equipe usa nessa jornada</li></ul></div></li>
-   <li><div><b>Confirme e veja o agente atendendo um cliente seu.</b></div></li>
+  <ol class="rows">
+   <li><span class="rn">01 /</span><h3>Site</h3><div><p>Toque no microfone e fale o site da sua empresa.</p><small>Pesquisamos o que vocês fazem.</small></div></li>
+   <li><span class="rn">02 /</span><h3>Jornada</h3><div><p>Conte uma jornada específica do seu cliente: como ela acontece hoje, <b>o canal</b> que ele usa e <b>os sistemas</b> da sua equipe.</p><small>Do pedido do cliente à resposta.</small></div></li>
+   <li><span class="rn">03 /</span><h3>Agente</h3><div><p>Confirme o que entendemos e veja o agente atendendo um cliente seu.</p><small>Da conversa à simulação.</small></div></li>
   </ol>
   <button class="btn pri big" data-act="start" type="button">${SR?MIC.replace('34','20').replace('34','20'):''} Começar a falar</button>
   <p><button class="example" data-act="example" type="button">Ver um exemplo pronto</button></p>
